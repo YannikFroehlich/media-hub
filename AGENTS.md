@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-Media Hub is an Angular 22 standalone SPA. Application bootstrap files live in `src/main.ts` and `src/app/app.config.ts`. The dashboard shell is `src/app/app.ts` + `app.html`; side-panel bodies live in `src/app/panels/`, the screensaver in `src/app/screensaver/`, and global styling in `src/styles.scss` + `src/styles/`. Domain models, validation, persistence, URL handling, defaults, and signal-based state belong in `src/app/core/`. Keep unit tests beside their implementation as `*.spec.ts`. Static brand assets and favicons live under `public/`. Deployment is Vercel (`vercel.json`). Production output is generated in `dist/media-hub/browser/` and must not be committed.
+Media Hub is an Angular 22 standalone SPA. Application bootstrap files live in `src/main.ts` and `src/app/app.config.ts`. The dashboard shell is `src/app/app.ts` + `app.html`; side-panel bodies live in `src/app/panels/`, the screensaver in `src/app/screensaver/`, and global styling in `src/styles.scss` + `src/styles/`. Domain models, validation, persistence, URL handling, defaults, and signal-based state belong in `src/app/core/`. Keep unit tests beside their implementation as `*.spec.ts`. Static brand assets and favicons live under `public/`. Deployment is Cloudflare Pages (push to `main`; headers in `public/_headers`). Production output is generated in `dist/media-hub/browser/` and must not be committed.
 
 ## Build, Test, and Development Commands
 
