@@ -35,8 +35,8 @@ Der Production-Build liegt anschließend unter `dist/media-hub/browser`.
 
 ## Deployment
 
-Die App wird über Vercel gehostet (`vercel.json`): `npm ci`, `npm run build` und Auslieferung von
-`dist/media-hub/browser`.
+Die App läuft auf Cloudflare Pages unter https://media.yfserver.de: Jeder Push auf `main` baut sie mit
+`npm run build` und liefert `dist/media-hub/browser` aus. Die Sicherheits-Header stehen in `public/_headers`.
 
 ## CI
 
