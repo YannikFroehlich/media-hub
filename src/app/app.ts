@@ -130,6 +130,13 @@ export class App {
       minute: '2-digit',
     }),
   );
+  protected readonly dateLabel = computed(() =>
+    new Date(this.store.clockTick()).toLocaleDateString('de-DE', {
+      weekday: 'short',
+      day: '2-digit',
+      month: '2-digit',
+    }),
+  );
   protected readonly focusGlider = signal<{
     x: number;
     y: number;

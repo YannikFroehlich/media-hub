@@ -43,8 +43,9 @@
     </form>
 
     <div class="header-actions">
-      <div class="info-chip" aria-label="Aktuelle Uhrzeit: {{ clockLabel() }}">
+      <div class="info-chip" aria-label="{{ dateLabel() }}, {{ clockLabel() }} Uhr">
         <i class="fa-regular fa-clock" aria-hidden="true"></i>
+        <span class="info-chip-date">{{ dateLabel() }}</span>
         <span>{{ clockLabel() }}</span>
       </div>
 

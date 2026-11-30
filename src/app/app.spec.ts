@@ -133,6 +133,22 @@ describe('App', () => {
     expect(document.activeElement).toBe(shortcut);
   });
 
+  it('shows date and time in the header and rolls over at midnight', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 23, 59, 30));
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const chip = (fixture.nativeElement as HTMLElement).querySelector('.info-chip')!;
+
+    expect(chip.textContent).toContain('30.11.');
+    expect(chip.textContent).toContain('23:59');
+
+    vi.advanceTimersByTime(60_000);
+    fixture.detectChanges();
+    expect(chip.textContent).toContain('01.12.');
+    expect(chip.getAttribute('aria-label')).toContain('00:00 Uhr');
+  });
+
   it('shows the screensaver after the idle period and hides it again on activity', () => {
     vi.useFakeTimers();
     const fixture = TestBed.createComponent(App);
