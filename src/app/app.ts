@@ -27,7 +27,9 @@ import { startGamepadNavigation } from './core/gamepad';
 import { handleWebsiteIconError, handleWebsiteIconLoad, iconClass } from './core/icons';
 import { MediaHubStore } from './core/media-hub.store';
 import { HubGroup, MediaHubConfig, Shortcut, WeatherSnapshot } from './core/models';
+import { PointerEffects } from './core/pointer-effects';
 import { readShareHash } from './core/share-link';
+import { spatialNavigate } from './core/spatial-navigation';
 import { UrlResolver } from './core/url-resolver';
 import { WeatherService } from './core/weather.service';
 import { WebsiteIconResolver } from './core/website-icon-resolver';
@@ -495,27 +497,18 @@ export class App {
       }
     }
 
-    // Arrow-key spatial navigation. If nothing focused or focused element is not in the
-    // focusable set, move focus to the first focusable candidate.
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
-      const candidates = Array.from(
-        this.document.querySelectorAll<HTMLElement>('[data-focusable]:not([disabled])'),
-      ).filter((el) => el.offsetParent !== null);
-      const active = document.activeElement as HTMLElement | null;
-      if (!active || !candidates.includes(active)) {
-        if (candidates[0]) {
-          event.preventDefault();
-          candidates[0].focus();
-        }
-        return;
-      }
-      this.spatialNavigate(event);
+    if (
+      ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key) &&
+      spatialNavigate(this.document, event.key)
+    ) {
+      event.preventDefault();
     }
   }
 
   private handlePointerActivity(event: MouseEvent): void {
     this.armCursorIdleTimer();
-    this.updatePointerEffects(event);
+    if (this.pointerEffectsActive()) this.pointerEffects.update(event);
+    else this.pointerEffects.reset();
   }
 
   @HostListener('document:click', ['$event'])
@@ -659,126 +652,11 @@ export class App {
     window.setTimeout(() => this.liveMessage.set(message), 20);
   }
 
-  private spatialNavigate(event: KeyboardEvent): void {
-    const current = this.document.activeElement as HTMLElement | null;
-    const candidates = Array.from(
-      this.document.querySelectorAll<HTMLElement>('[data-focusable]:not([disabled])'),
-    ).filter((element) => element.offsetParent !== null);
-    if (!current || !candidates.includes(current)) return;
-    const origin = current.getBoundingClientRect();
-    const ox = origin.left + origin.width / 2;
-    const oy = origin.top + origin.height / 2;
-    const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
-    const positive = event.key === 'ArrowRight' || event.key === 'ArrowDown';
-    const ranked = candidates
-      .filter((element) => element !== current)
-      .map((element) => {
-        const rect = element.getBoundingClientRect();
-        const dx = rect.left + rect.width / 2 - ox;
-        const dy = rect.top + rect.height / 2 - oy;
-        const primary = horizontal ? dx : dy;
-        const secondary = horizontal ? Math.abs(dy) : Math.abs(dx);
-        return { element, primary, score: Math.abs(primary) + secondary * 2.2 };
-      })
-      .filter((item) => (positive ? item.primary > 4 : item.primary < -4))
-      .sort((a, b) => a.score - b.score);
-    if (ranked[0]) {
-      event.preventDefault();
-      ranked[0].element.focus();
-    }
-  }
-
-  private groupGlowTarget: HTMLElement | null = null;
-  private tiltTarget: HTMLElement | null = null;
-  private pendingTilt: { target: HTMLElement; px: number; py: number } | null = null;
-  private tiltRafId: number | null = null;
-
-  // Both glow layers follow the same pointer event. This keeps the larger group
-  // wash alive beneath shortcuts, so moving between both surfaces feels seamless.
-  private updatePointerEffects(event: MouseEvent): void {
-    if (!this.pointerEffectsActive()) {
-      this.resetPointerEffects();
-      return;
-    }
-
-    const eventTarget = event.target as HTMLElement | null;
-    const groupTarget = eventTarget?.closest?.(
-      '.group-card:not(.cdk-drag-preview)',
-    ) as HTMLElement | null;
-    if (groupTarget !== this.groupGlowTarget) {
-      this.resetGroupGlow(this.groupGlowTarget);
-      this.groupGlowTarget = groupTarget;
-    }
-    if (groupTarget) {
-      this.updateGlowPosition(groupTarget, event, '--group-glow-x', '--group-glow-y');
-    }
-
-    const target = eventTarget?.closest?.(
-      '.shortcut-card:not(.cdk-drag-preview)',
-    ) as HTMLElement | null;
-    if (target !== this.tiltTarget) {
-      this.resetTilt(this.tiltTarget);
-      this.tiltTarget = target;
-    }
-    if (!target) {
-      this.pendingTilt = null;
-      return;
-    }
-
-    const position = this.updateGlowPosition(target, event, '--glow-x', '--glow-y');
-    if (!position) return;
-    const { px, py } = position;
-    this.pendingTilt = { target, px, py };
-
-    if (this.tiltRafId !== null) return;
-    this.tiltRafId = requestAnimationFrame(() => {
-      this.tiltRafId = null;
-      this.applyTilt();
-    });
-  }
-
-  private applyTilt(): void {
-    const pending = this.pendingTilt;
-    if (!pending || pending.target !== this.tiltTarget) return;
-    pending.target.style.setProperty('--tilt-x', `${((0.5 - pending.py) * 14).toFixed(2)}deg`);
-    pending.target.style.setProperty('--tilt-y', `${((pending.px - 0.5) * 14).toFixed(2)}deg`);
-  }
-
-  private updateGlowPosition(
-    element: HTMLElement,
-    event: MouseEvent,
-    xProperty: string,
-    yProperty: string,
-  ): { px: number; py: number } | null {
-    const rect = element.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
-    const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-    element.style.setProperty(xProperty, `${(px * 100).toFixed(1)}%`);
-    element.style.setProperty(yProperty, `${(py * 100).toFixed(1)}%`);
-    return { px, py };
-  }
-
-  private resetGroupGlow(element: HTMLElement | null): void {
-    element?.style.removeProperty('--group-glow-x');
-    element?.style.removeProperty('--group-glow-y');
-  }
-
-  private resetPointerEffects(): void {
-    if (this.tiltRafId !== null) {
-      cancelAnimationFrame(this.tiltRafId);
-      this.tiltRafId = null;
-    }
-    this.resetGroupGlow(this.groupGlowTarget);
-    this.resetTilt(this.tiltTarget);
-    this.groupGlowTarget = null;
-    this.tiltTarget = null;
-    this.pendingTilt = null;
-  }
+  private readonly pointerEffects = new PointerEffects();
 
   private refreshVisualEffects(): void {
     this.armCursorIdleTimer();
-    if (!this.pointerEffectsActive()) this.resetPointerEffects();
+    if (!this.pointerEffectsActive()) this.pointerEffects.reset();
     this.updateFocusGlider(this.document.activeElement as HTMLElement | null);
   }
 
@@ -789,13 +667,6 @@ export class App {
       settings.visualStyle === 'elegant-3d' ||
       (settings.visualStyle === 'classic' && settings.classicPointerEffects)
     );
-  }
-
-  private resetTilt(element: HTMLElement | null): void {
-    element?.style.removeProperty('--tilt-x');
-    element?.style.removeProperty('--tilt-y');
-    element?.style.removeProperty('--glow-x');
-    element?.style.removeProperty('--glow-y');
   }
 
   private updateFocusGlider(target: HTMLElement | null): void {
