@@ -46,17 +46,6 @@
   transform: translateY(-2px);
 }
 
-/* Focus visible for shortcut cards: use an inset highlight so it's not clipped by
-   ancestor overflow. This makes the focus ring appear inside the card border. */
-.shortcut-card:focus,
-.shortcut-card:focus-visible {
-  outline: none !important;
-  border-color: var(--text);
-  background: var(--surface-strong);
-  box-shadow: inset 0 0 0 1.5px var(--text) !important;
-  transform: translateY(-1px);
-}
-
 .shortcut-card > span:last-child {
   display: block;
   width: 100%;

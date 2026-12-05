@@ -136,16 +136,6 @@ export class App {
       month: '2-digit',
     }),
   );
-  protected readonly focusGlider = signal<{
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-    visible: boolean;
-  }>({ x: 0, y: 0, w: 0, h: 0, visible: false });
-  protected readonly focusGliderTransform = computed(
-    () => `translate(${this.focusGlider().x}px, ${this.focusGlider().y}px)`,
-  );
   protected readonly panelTitle = computed(() => {
     if (this.panel() === 'shortcut') {
       return this.selectedShortcutId() ? 'Verknüpfung bearbeiten' : 'Verknüpfung hinzufügen';
@@ -335,7 +325,7 @@ export class App {
 
   /** Settings were saved, imported, reset or switched to another profile. */
   protected refreshAfterSettingsChange(): void {
-    this.refreshVisualEffects();
+    this.armCursorIdleTimer();
     this.refreshWeather();
     this.refreshSunTimes();
   }
@@ -513,23 +503,6 @@ export class App {
     this.weatherDetailsOpen.update((value) => !value);
   }
 
-  @HostListener('document:focusin', ['$event'])
-  protected handleFocusIn(event: FocusEvent): void {
-    this.updateFocusGlider(event.target as HTMLElement | null);
-  }
-
-  @HostListener('window:resize')
-  protected handleWindowResize(): void {
-    if (this.focusGlider().visible) {
-      this.updateFocusGlider(this.document.activeElement as HTMLElement | null);
-    }
-  }
-
-  protected handleDashboardScroll(): void {
-    // The fixed glow must not remain at a tile's old position after scrolling.
-    this.focusGlider.update((state) => ({ ...state, visible: false }));
-  }
-
   private idleTimer: ReturnType<typeof setTimeout> | null = null;
   private screensaverTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -637,29 +610,5 @@ export class App {
   private announce(message: string): void {
     this.liveMessage.set('');
     window.setTimeout(() => this.liveMessage.set(message), 20);
-  }
-
-  private refreshVisualEffects(): void {
-    this.armCursorIdleTimer();
-    this.updateFocusGlider(this.document.activeElement as HTMLElement | null);
-  }
-
-  private updateFocusGlider(target: HTMLElement | null): void {
-    // The search pill already has its own deliberate, understated focus treatment
-    // (see `.search input:focus-visible` / `.search:focus-within` in styles.scss) —
-    // the glider's glow would just re-add the thick ring that styling exists to avoid.
-    if (!target?.matches?.('[data-focusable]') || target.closest('.search')) {
-      this.focusGlider.update((state) => ({ ...state, visible: false }));
-      return;
-    }
-    const rect = target.getBoundingClientRect();
-    const pad = 4;
-    this.focusGlider.set({
-      x: rect.left - pad,
-      y: rect.top - pad,
-      w: rect.width + pad * 2,
-      h: rect.height + pad * 2,
-      visible: true,
-    });
   }
 }

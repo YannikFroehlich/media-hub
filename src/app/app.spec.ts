@@ -74,21 +74,12 @@ describe('App', () => {
     expect(saved.profiles[0].groups[0].name).toBe('Geteilt');
   });
 
-  it('hides the fixed focus glow when the dashboard scrolls without moving focus', async () => {
+  it('does not render a focus glider overlay', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    const shortcut = compiled.querySelector<HTMLButtonElement>('.shortcut-card')!;
-    shortcut.focus();
-    fixture.detectChanges();
 
-    expect(compiled.querySelector('.focus-glider.is-visible')).toBeTruthy();
-
-    compiled.querySelector('.dashboard-wrap')!.dispatchEvent(new Event('scroll'));
-    fixture.detectChanges();
-
-    expect(compiled.querySelector('.focus-glider.is-visible')).toBeNull();
-    expect(document.activeElement).toBe(shortcut);
+    expect(compiled.querySelector('.focus-glider')).toBeNull();
   });
 
   it('shows date and time in the header and rolls over at midnight', () => {

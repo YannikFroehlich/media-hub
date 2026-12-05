@@ -288,13 +288,6 @@
   color: var(--on-primary);
 }
 
-.check-row input:focus-visible + span,
-:root[data-input='gamepad'] .check-row input:focus + span {
-  box-shadow:
-    0 0 0 2px var(--surface-strong),
-    0 0 0 4px var(--focus);
-}
-
 .check-row strong {
   font-size: 14px;
   font-weight: 450;

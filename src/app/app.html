@@ -1,13 +1,4 @@
 <div class="hub-shell" [class.is-editing]="store.editMode()" [class.cursor-idle]="cursorIdle()">
-  <div
-    class="focus-glider"
-    aria-hidden="true"
-    [class.is-visible]="focusGlider().visible"
-    [style.transform]="focusGliderTransform()"
-    [style.width.px]="focusGlider().w"
-    [style.height.px]="focusGlider().h"
-  ></div>
-
   <header class="topbar">
     <div class="brand" aria-label="Media Hub">
       <a class="yf-mark" href="https://my.yfserver.de" title="Alle Apps">yfserver<span>.</span></a>
@@ -153,7 +144,7 @@
     </div>
   </header>
 
-  <main class="dashboard-wrap" (scroll)="handleDashboardScroll()">
+  <main class="dashboard-wrap">
     @if (store.groups().length) {
       @if (visibleGroups().length) {
         <div

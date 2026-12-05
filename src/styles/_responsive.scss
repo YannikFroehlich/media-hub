@@ -200,18 +200,14 @@
   }
 
   .group-card:hover,
-  .shortcut-card:hover,
-  .shortcut-card:focus,
-  .shortcut-card:focus-visible {
+  .shortcut-card:hover {
     transform: none;
   }
 }
 
 @media (any-hover: none) {
   :root .group-card:hover,
-  :root .shortcut-card:hover,
-  :root .shortcut-card:focus,
-  :root .shortcut-card:focus-visible {
+  :root .shortcut-card:hover {
     transform: none;
   }
 }
