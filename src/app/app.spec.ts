@@ -7,48 +7,6 @@ import { MediaHubStore } from './core/media-hub.store';
 import { createShareLink } from './core/share-link';
 import { WeatherService } from './core/weather.service';
 
-function mediaQueryList(media: string, matches: boolean): MediaQueryList {
-  return {
-    matches,
-    media,
-    onchange: null,
-    addListener: () => undefined,
-    removeListener: () => undefined,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-    dispatchEvent: () => true,
-  } as MediaQueryList;
-}
-
-function mockPointerRects(card: HTMLElement, group: HTMLElement): void {
-  Object.defineProperty(group, 'getBoundingClientRect', {
-    value: () => ({
-      x: 0,
-      y: 0,
-      left: 0,
-      top: 0,
-      right: 400,
-      bottom: 200,
-      width: 400,
-      height: 200,
-      toJSON: () => ({}),
-    }),
-  });
-  Object.defineProperty(card, 'getBoundingClientRect', {
-    value: () => ({
-      x: 10,
-      y: 20,
-      left: 10,
-      top: 20,
-      right: 210,
-      bottom: 120,
-      width: 200,
-      height: 100,
-      toJSON: () => ({}),
-    }),
-  });
-}
-
 describe('App', () => {
   beforeEach(async () => {
     localStorage.clear();
@@ -314,10 +272,12 @@ describe('App', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('.weather-widget')).toBeNull();
   });
 
-  it('should render the Media Hub dashboard', async () => {
+  it('should render the Media Hub dashboard with the yfserver dual-logo header', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
+    const yfMark = compiled.querySelector<HTMLAnchorElement>('.brand .yf-mark');
+    expect(yfMark?.getAttribute('href')).toBe('https://my.yfserver.de');
     expect(compiled.querySelector('.brand-copy strong')?.textContent).toContain('Media Hub');
     expect(compiled.querySelectorAll('.group-card').length).toBe(4);
   });
@@ -447,6 +407,7 @@ describe('App', () => {
 
     expect(compiled.querySelector('aside')?.getAttribute('aria-label')).toBe('Media Hub anpassen');
     expect(compiled.querySelector('.customize-button')).toBeNull();
+    expect(compiled.querySelector('.style-cards')).toBeNull();
   });
 
   it('should add, rename, activate and delete a dashboard profile', async () => {
@@ -497,115 +458,6 @@ describe('App', () => {
     saved = JSON.parse(localStorage.getItem('media-hub.config') ?? '{}');
     expect(saved.profiles).toHaveLength(1);
     expect(saved.profiles[0].name).toBe('Wohnzimmer');
-  });
-
-  it('should save and apply the liquid glass visual style', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    compiled.querySelector<HTMLButtonElement>('.settings-toggle')?.click();
-    fixture.detectChanges();
-
-    const styleButtons = Array.from(
-      compiled.querySelectorAll<HTMLButtonElement>('.style-cards > button'),
-    );
-    styleButtons.find((button) => button.textContent?.includes('Liquid Glass'))?.click();
-    fixture.detectChanges();
-
-    const groupBlur = compiled.querySelector<HTMLInputElement>(
-      'input[formControlName="liquidGlassGroupBlur"]',
-    );
-    const shortcutBlur = compiled.querySelector<HTMLInputElement>(
-      'input[formControlName="liquidGlassShortcutBlur"]',
-    );
-    if (groupBlur) groupBlur.value = '8';
-    groupBlur?.dispatchEvent(new Event('input', { bubbles: true }));
-    if (shortcutBlur) shortcutBlur.value = '4';
-    shortcutBlur?.dispatchEvent(new Event('input', { bubbles: true }));
-    compiled.querySelector<HTMLButtonElement>('.settings-form button[type="submit"]')?.click();
-    await fixture.whenStable();
-
-    expect(document.documentElement.getAttribute('data-style')).toBe('liquid-glass');
-    const savedSettings = JSON.parse(localStorage.getItem('media-hub.config') ?? '{}').profiles[0]
-      .settings;
-    expect(savedSettings.visualStyle).toBe('liquid-glass');
-    expect(savedSettings.liquidGlassGroupBlur).toBe(8);
-    expect(savedSettings.liquidGlassShortcutBlur).toBe(4);
-    expect(document.documentElement.style.getPropertyValue('--liquid-group-blur-filter')).toBe(
-      'blur(8px)',
-    );
-    expect(document.documentElement.style.getPropertyValue('--liquid-shortcut-blur-filter')).toBe(
-      'blur(4px)',
-    );
-    expect(compiled.querySelectorAll('.shortcut-card > [appLiquidGlass]')).toHaveLength(0);
-    expect(compiled.querySelectorAll('.group-card > [appLiquidGlass]')).toHaveLength(0);
-    expect(compiled.querySelectorAll('.topbar > [appLiquidGlass]')).toHaveLength(1);
-
-    const card = compiled.querySelector('.shortcut-card') as HTMLElement;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-    card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    expect(card.style.getPropertyValue('--glow-x')).toBe('');
-    expect(card.style.getPropertyValue('--tilt-x')).toBe('');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('');
-  });
-
-  it('should save and apply the minimalist visual style without pointer effects', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    compiled.querySelector<HTMLButtonElement>('.settings-toggle')?.click();
-    fixture.detectChanges();
-
-    const styleButtons = Array.from(
-      compiled.querySelectorAll<HTMLButtonElement>('.style-cards > button'),
-    );
-    styleButtons.find((button) => button.textContent?.includes('Minimalistisch'))?.click();
-    compiled.querySelector<HTMLButtonElement>('.settings-form button[type="submit"]')?.click();
-    await fixture.whenStable();
-
-    expect(document.documentElement.getAttribute('data-style')).toBe('minimalist');
-    const savedSettings = JSON.parse(localStorage.getItem('media-hub.config') ?? '{}').profiles[0]
-      .settings;
-    expect(savedSettings.visualStyle).toBe('minimalist');
-
-    const card = compiled.querySelector('.shortcut-card') as HTMLElement;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-    card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    expect(card.style.getPropertyValue('--glow-x')).toBe('');
-    expect(card.style.getPropertyValue('--tilt-x')).toBe('');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('');
-  });
-
-  it('should tilt shortcuts in the Elegant 3D style', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    compiled.querySelector<HTMLButtonElement>('.settings-toggle')?.click();
-    fixture.detectChanges();
-
-    Array.from(compiled.querySelectorAll<HTMLButtonElement>('.style-cards > button'))
-      .find((button) => button.textContent?.includes('Elegant 3D'))
-      ?.click();
-    compiled.querySelector<HTMLButtonElement>('.settings-form button[type="submit"]')?.click();
-    await fixture.whenStable();
-    expect(document.documentElement.getAttribute('data-style')).toBe('elegant-3d');
-
-    const card = compiled.querySelector('.shortcut-card') as HTMLElement;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
-      callback(0);
-      return 1;
-    });
-    card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    expect(card.style.getPropertyValue('--glow-x')).toBe('25.0%');
-    expect(card.style.getPropertyValue('--tilt-x')).toBe('-3.50deg');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('15.0%');
   });
 
   it('defaults to Berlin when weather/auto-theme is enabled without a location', async () => {
@@ -673,159 +525,5 @@ describe('App', () => {
     expect(savedSettings.weatherEnabled).toBe(true);
     expect(savedSettings.weatherLat).toBe(52.5);
     expect(compiled.querySelector('.weather-widget')).toBeTruthy();
-  });
-
-  it('should save and apply a custom liquid glass background image', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    compiled.querySelector<HTMLButtonElement>('.settings-toggle')?.click();
-    fixture.detectChanges();
-
-    const styleButtons = Array.from(
-      compiled.querySelectorAll<HTMLButtonElement>('.style-cards > button'),
-    );
-    styleButtons.find((button) => button.textContent?.includes('Liquid Glass'))?.click();
-    fixture.detectChanges();
-
-    const input = compiled.querySelector<HTMLInputElement>('.liquid-background-input');
-    const file = new File([new Uint8Array([137, 80, 78, 71])], 'background.png', {
-      type: 'image/png',
-    });
-    Object.defineProperty(input, 'files', { configurable: true, value: [file] });
-    input?.dispatchEvent(new Event('change', { bubbles: true }));
-
-    await vi.waitFor(() => {
-      fixture.detectChanges();
-      expect(compiled.querySelector('.background-preview')?.getAttribute('style')).toContain(
-        'data:image/png;base64',
-      );
-    });
-
-    compiled.querySelector<HTMLButtonElement>('.settings-form button[type="submit"]')?.click();
-    await fixture.whenStable();
-
-    const saved = JSON.parse(localStorage.getItem('media-hub.config') ?? '{}');
-    expect(saved.profiles[0].settings.liquidGlassBackgroundImage).toMatch(
-      /^data:image\/png;base64,/,
-    );
-    expect(document.documentElement.getAttribute('data-liquid-background')).toBe('custom');
-    expect(document.documentElement.style.getPropertyValue('--liquid-background-image')).toContain(
-      'data:image/png;base64',
-    );
-  });
-
-  it('should move the shortcut and group glows together with the pointer', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const card = fixture.nativeElement.querySelector('.shortcut-card') as HTMLElement;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-
-    card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    expect(card.style.getPropertyValue('--glow-x')).toBe('25.0%');
-    expect(card.style.getPropertyValue('--glow-y')).toBe('75.0%');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('15.0%');
-    expect(group.style.getPropertyValue('--group-glow-y')).toBe('47.5%');
-  });
-
-  it('saves the classic pointer-effect toggle while keeping keyboard focus available', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const card = compiled.querySelector<HTMLButtonElement>('.shortcut-card')!;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-    const movePointer = () =>
-      card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    movePointer();
-    expect(card.style.getPropertyValue('--glow-x')).toBe('25.0%');
-
-    compiled.querySelector<HTMLButtonElement>('.settings-toggle')!.click();
-    fixture.detectChanges();
-    const toggle = compiled.querySelector<HTMLInputElement>(
-      'input[formControlName="classicPointerEffects"]',
-    )!;
-    expect(toggle.checked).toBe(true);
-    toggle.click();
-    compiled.querySelector<HTMLButtonElement>('.settings-form button[type="submit"]')!.click();
-    await fixture.whenStable();
-
-    const savedSettings = JSON.parse(localStorage.getItem('media-hub.config')!).profiles[0]
-      .settings;
-    expect(savedSettings.classicPointerEffects).toBe(false);
-    expect(savedSettings.visualStyle).toBe('classic');
-    expect(document.documentElement.getAttribute('data-pointer-effects')).toBe('off');
-    expect(card.style.getPropertyValue('--glow-x')).toBe('');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('');
-
-    movePointer();
-    expect(card.style.getPropertyValue('--glow-x')).toBe('');
-    expect(card.style.getPropertyValue('--tilt-x')).toBe('');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('');
-
-    card.focus();
-    fixture.detectChanges();
-    expect(document.activeElement).toBe(card);
-    expect(compiled.querySelector('.focus-glider.is-visible')).toBeTruthy();
-
-    compiled.querySelector<HTMLButtonElement>('.settings-toggle')!.click();
-    fixture.detectChanges();
-    const styleButtons = Array.from(
-      compiled.querySelectorAll<HTMLButtonElement>('.style-cards > button'),
-    );
-    styleButtons.find((button) => button.textContent?.includes('Liquid Glass'))!.click();
-    fixture.detectChanges();
-    expect(compiled.querySelector('input[formControlName="classicPointerEffects"]')).toBeNull();
-    styleButtons.find((button) => button.textContent?.includes('Klassisch'))!.click();
-    fixture.detectChanges();
-    const reopenedToggle = compiled.querySelector<HTMLInputElement>(
-      'input[formControlName="classicPointerEffects"]',
-    )!;
-    expect(reopenedToggle.checked).toBe(false);
-    reopenedToggle.click();
-    compiled.querySelector<HTMLButtonElement>('.settings-form button[type="submit"]')!.click();
-    await fixture.whenStable();
-
-    movePointer();
-    expect(document.documentElement.getAttribute('data-pointer-effects')).toBe('on');
-    expect(card.style.getPropertyValue('--glow-x')).toBe('25.0%');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('15.0%');
-  });
-
-  it('should keep the pointer glow when reduced motion is preferred', async () => {
-    vi.stubGlobal('matchMedia', (query: string) =>
-      mediaQueryList(query, query === '(prefers-reduced-motion: reduce)'),
-    );
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const card = fixture.nativeElement.querySelector('.shortcut-card') as HTMLElement;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-
-    card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    expect(card.style.getPropertyValue('--glow-x')).toBe('25.0%');
-    expect(card.style.getPropertyValue('--glow-y')).toBe('75.0%');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('15.0%');
-    expect(group.style.getPropertyValue('--group-glow-y')).toBe('47.5%');
-  });
-
-  it('should keep mouse pointer effects on a hybrid touch laptop', async () => {
-    vi.stubGlobal('matchMedia', (query: string) =>
-      mediaQueryList(query, query === '(hover: none), (pointer: coarse)'),
-    );
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const card = fixture.nativeElement.querySelector('.shortcut-card') as HTMLElement;
-    const group = card.closest('.group-card') as HTMLElement;
-    mockPointerRects(card, group);
-
-    card.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 60, clientY: 95 }));
-
-    expect(card.style.getPropertyValue('--glow-x')).toBe('25.0%');
-    expect(group.style.getPropertyValue('--group-glow-x')).toBe('15.0%');
   });
 });

@@ -7,20 +7,12 @@ const DECOMPRESSED_LIMIT = 1024 * 1024;
 
 /**
  * Builds a link that carries the whole config, deflated and base64url-encoded, in the URL hash.
- * The hash never reaches a server. Liquid-glass background images are left out: a single one is
- * far larger than any link (or QR code) can hold.
+ * The hash never reaches a server.
  */
 export async function createShareLink(config: MediaHubConfig, baseUrl: string): Promise<string> {
-  const slim: MediaHubConfig = {
-    ...config,
-    profiles: config.profiles.map((profile) => ({
-      ...profile,
-      settings: { ...profile.settings, liquidGlassBackgroundImage: '' },
-    })),
-  };
   const deflated = new Uint8Array(
     await new Response(
-      new Response(JSON.stringify(slim)).body!.pipeThrough(new CompressionStream('deflate-raw')),
+      new Response(JSON.stringify(config)).body!.pipeThrough(new CompressionStream('deflate-raw')),
     ).arrayBuffer(),
   );
   const base64 = btoa(Array.from(deflated, (byte) => String.fromCharCode(byte)).join(''));

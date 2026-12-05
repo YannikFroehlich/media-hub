@@ -6,51 +6,11 @@
   height: 100dvh;
   min-height: 0;
   isolation: isolate;
-  background: linear-gradient(165deg, var(--bg-deep), var(--bg) 55%, var(--bg-deep));
+  background: transparent;
   overflow: hidden;
-}
-
-/* Living background: three drifting nebula blobs, animated via transform (not the
-   gradient position itself, which CSS can't tween without @property) so they glide
-   slowly behind the dashboard content. */
-.hub-shell::before,
-.hub-shell::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  inset: -20%;
-  pointer-events: none;
-  filter: blur(60px);
-  will-change: transform;
-}
-
-.hub-shell::before {
-  background:
-    radial-gradient(circle at 22% 26%, rgba(121, 68, 255, 0.16), transparent 32%),
-    radial-gradient(circle at 78% 64%, rgba(25, 199, 255, 0.1), transparent 30%);
-  animation: aurora-drift-a 50s ease-in-out infinite;
-}
-
-.hub-shell::after {
-  background: radial-gradient(circle at 88% 4%, rgba(153, 97, 255, 0.14), transparent 30%);
-  animation: aurora-drift-b 62s ease-in-out infinite;
 }
 
 .hub-shell.cursor-idle,
 .hub-shell.cursor-idle * {
   cursor: none !important;
-}
-
-:root[data-theme='light'] .hub-shell {
-  background: linear-gradient(165deg, var(--bg-deep), var(--bg));
-}
-
-:root[data-theme='light'] .hub-shell::before {
-  background:
-    radial-gradient(circle at 22% 26%, rgba(121, 118, 255, 0.12), transparent 34%),
-    radial-gradient(circle at 78% 64%, rgba(25, 170, 255, 0.08), transparent 32%);
-}
-
-:root[data-theme='light'] .hub-shell::after {
-  background: radial-gradient(circle at 88% 4%, rgba(153, 97, 255, 0.09), transparent 30%);
 }

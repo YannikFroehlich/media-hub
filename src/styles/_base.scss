@@ -9,11 +9,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100%;
-  background: var(--bg);
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   color: var(--text);
   overflow-x: hidden;
 }
@@ -53,16 +52,13 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  /* Remove browser default outline to avoid the thick outer border seen on some platforms */
   outline: none !important;
-  /* Elevate the focused element to avoid clipping from overflow on ancestor containers */
   position: relative;
   z-index: 60;
   box-shadow:
-    0 0 0 3px var(--bg),
-    0 0 0 7px var(--focus),
-    0 0 22px 2px color-mix(in srgb, var(--focus) 55%, transparent) !important;
-  border-radius: 8px;
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--focus) !important;
+  border-radius: 10px;
 }
 
 /* Remove Firefox inner focus border for buttons */
@@ -87,40 +83,28 @@ button::-moz-focus-inner {
   position: relative;
   z-index: 70;
   box-shadow:
-    0 0 0 3px var(--bg),
-    0 0 0 6px var(--focus) !important;
-  border-radius: 12px;
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--focus) !important;
 }
 
 app-root {
   display: block;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* Traveling focus glow: a single fixed overlay that glides between focusable
-   elements (see App.updateFocusGlider) instead of the ring just jumping. It sits
-   as a soft aura around the element's own focus ring, not a replacement for it. */
+/* Traveling focus highlight: a subtle neutral frame that glides between focusable
+   elements (see App.updateFocusGlider) instead of the ring just jumping. */
 .focus-glider {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 65;
   pointer-events: none;
-  border-radius: 14px;
+  border-radius: 16px;
   opacity: 0;
-  /* Soft glow only — no crisp edge here. The element itself already draws its own
-     sharp focus ring; a second hard ring on the glider read as a duplicate border.
-     Kept small on purpose: the topbar and dashboard padding is as little as ~28px
-     on some edges, and a wider glow got cropped by the actual browser viewport
-     for anything focused near the top/left/right. */
-  box-shadow:
-    0 0 6px 1px color-mix(in srgb, var(--focus) 55%, transparent),
-    0 0 18px 2px color-mix(in srgb, var(--focus) 28%, transparent);
-  /* Only `transform` glides — width/height snap instantly. Both animating at once
-     pits a GPU-composited slide against a main-thread layout resize, which is what
-     reads as stutter; snapping the size keeps the whole move on the compositor. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 28%, transparent);
   transition:
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 260ms var(--yf-ease),
     opacity 160ms ease;
   will-change: transform;
 }

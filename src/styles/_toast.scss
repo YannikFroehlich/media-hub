@@ -2,36 +2,36 @@
   position: fixed;
   z-index: 70;
   left: 50%;
-  bottom: 112px;
+  bottom: 92px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   max-width: min(440px, calc(100vw - 32px));
-  padding: 13px 17px;
-  border: 1px solid rgba(80, 193, 132, 0.4);
-  border-radius: 12px;
-  background: rgba(13, 37, 34, 0.94);
-  color: #b7f1d1;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  padding: 12px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 14px;
   transform: translateX(-50%);
-  animation: toast-in 180ms ease-out both;
+  animation: toast-in 220ms var(--yf-ease) both;
+}
+
+.toast > i {
+  color: var(--ok);
 }
 
 // Persistent, so it sits above the transient toast instead of being covered by it.
 .update-toast {
-  bottom: 176px;
+  bottom: 152px;
 }
 
 .update-toast button {
-  min-height: 40px;
+  height: 32px;
   margin-left: 4px;
   padding: 0 14px;
-  border-radius: 10px;
-  font-size: 14px;
+  border-radius: 999px;
+  font-size: 13px;
   white-space: nowrap;
-}
-
-:root[data-theme='light'] .toast {
-  background: rgba(236, 255, 246, 0.98);
-  color: #14633a;
 }

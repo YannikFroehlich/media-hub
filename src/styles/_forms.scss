@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   margin-bottom: 2px;
 }
 
@@ -12,13 +12,13 @@
 
 .preview-section small {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .preview-card {
-  width: 148px;
-  height: 142px;
-  flex: 0 0 142px;
+  width: 144px;
+  height: 138px;
+  flex: 0 0 138px;
   pointer-events: none;
 }
 
@@ -37,20 +37,21 @@
 .field-label,
 .picker-fieldset legend {
   color: var(--text);
-  font-size: 15px;
+  font-size: 14px;
   font-style: normal;
-  font-weight: 620;
+  font-weight: 500;
 }
 
 .picker-fieldset > small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .field em {
   color: var(--muted);
   font-style: normal;
-  font-weight: 450;
+  font-weight: 400;
 }
 
 .field input,
@@ -61,42 +62,44 @@
   min-height: 44px;
   padding: 10px 13px;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  background: rgba(20, 33, 51, 0.66);
+  border-radius: 12px;
+  background: var(--bg);
   color: var(--text);
+  font-size: 14.5px;
   resize: vertical;
   transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-}
-
-:root[data-theme='light'] .field input,
-:root[data-theme='light'] .field select,
-:root[data-theme='light'] .field textarea,
-:root[data-theme='light'] .hex-input {
-  background: rgba(246, 250, 254, 0.92);
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus,
 .hex-input:focus {
-  border-color: #4e9dff;
-  box-shadow: 0 0 0 3px rgba(55, 165, 255, 0.1);
+  border-color: color-mix(in srgb, var(--text) 40%, transparent);
+  box-shadow: 0 0 0 4px var(--surface-soft);
 }
 
 .field textarea {
-  min-height: 70px;
+  min-height: 74px;
 }
 
 .field small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.field small code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-soft);
+  font-size: 0.9em;
 }
 
 .field .field-error,
 .field-error {
-  color: #ff6573;
+  color: var(--danger);
 }
 
 .field .counter {
@@ -114,17 +117,17 @@
   display: grid;
   place-items: center;
   min-width: 0;
-  height: 54px;
+  height: 50px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface-soft);
   color: var(--muted);
-  font-size: 22px;
+  font-size: 20px;
   transition:
-    color 150ms ease,
-    border-color 150ms ease,
-    background 150ms ease,
-    box-shadow 150ms ease;
+    color 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .icon-picker button:hover {
@@ -134,12 +137,9 @@
 }
 
 .icon-picker button.selected {
-  color: #51aaff;
-  border-color: #3c98ff;
-  background: rgba(37, 104, 196, 0.22);
-  box-shadow:
-    0 0 0 2px rgba(45, 132, 255, 0.2),
-    0 0 17px rgba(38, 121, 255, 0.2);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  background: var(--primary);
 }
 
 .color-row {
@@ -152,30 +152,34 @@
 
 .color-swatch,
 .color-input {
-  --swatch: #3882f6;
+  --swatch: var(--text);
   position: relative;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border: 3px solid var(--surface-strong);
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 2px solid var(--surface-strong);
   border-radius: 50%;
   background: var(--swatch);
-  box-shadow: 0 0 0 1px transparent;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: transform 200ms var(--yf-ease);
+}
+
+.color-swatch:hover {
+  transform: scale(1.08);
 }
 
 .color-swatch.selected {
-  box-shadow:
-    0 0 0 2px #89beff,
-    0 0 13px var(--swatch);
+  box-shadow: 0 0 0 2px var(--text);
 }
 
 .color-input {
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--surface-soft);
+  box-shadow: none;
 }
 
 .color-input input {
@@ -200,11 +204,11 @@
 .segment-control {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 7px;
+  gap: 4px;
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(4, 11, 21, 0.32);
+  border-radius: 999px;
+  background: var(--surface-soft);
 }
 
 .segment-control.three {
@@ -212,18 +216,28 @@
 }
 
 .segment-control button {
-  min-height: 42px;
+  min-height: 36px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 999px;
   background: transparent;
   color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    background 260ms var(--yf-ease),
+    color 220ms ease,
+    box-shadow 260ms var(--yf-ease);
+}
+
+.segment-control button:hover {
+  color: var(--text);
 }
 
 .segment-control button.selected {
-  border-color: #3c98ff;
-  background: rgba(55, 130, 236, 0.18);
+  border-color: var(--line-strong);
+  background: var(--surface-strong);
   color: var(--text);
-  box-shadow: 0 0 14px rgba(48, 128, 255, 0.13);
+  box-shadow: var(--shadow);
 }
 
 .option-stack {
@@ -254,20 +268,24 @@
 .check-row > span {
   display: grid;
   place-items: center;
-  width: 21px;
-  height: 21px;
-  flex: 0 0 21px;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
   border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: var(--surface-soft);
+  border-radius: 6px;
+  background: var(--bg);
   color: transparent;
-  font-size: 12px;
+  font-size: 11px;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 .check-row input:checked + span {
-  border-color: #428cff;
-  background: #3079eb;
-  color: white;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .check-row input:focus-visible + span,
@@ -279,19 +297,19 @@
 
 .check-row strong {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 450;
+  line-height: 1.4;
 }
 
 .website-icon-choice {
-  min-height: 72px;
-  padding: 12px 13px;
+  min-height: 68px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 14px;
   background: var(--surface-soft);
   transition:
-    border-color 150ms ease,
-    background 150ms ease,
-    box-shadow 150ms ease;
+    border-color 200ms ease,
+    background 200ms ease;
 }
 
 .website-icon-choice:hover {
@@ -300,38 +318,38 @@
 }
 
 .website-icon-choice.selected {
-  border-color: #3c98ff;
-  background: rgba(37, 104, 196, 0.17);
-  box-shadow: 0 0 0 2px rgba(45, 132, 255, 0.12);
+  border-color: var(--text);
+  background: var(--bg);
 }
 
 .website-icon-choice > i {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
   border-radius: 10px;
-  background: rgba(56, 130, 246, 0.14);
-  color: #5ca9ff;
-  font-size: 17px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
 }
 
 .website-icon-choice > div {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .website-icon-choice small {
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .picker-fieldset.picker-muted {
-  opacity: 0.58;
+  opacity: 0.52;
 }
 
 .group-preview-wrap {
@@ -339,50 +357,51 @@
 }
 
 .group-preview {
-  --preview-color: #3882f6;
+  --preview-color: var(--muted);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 13px 15px;
-  border: 1px solid var(--preview-color);
-  border-radius: 14px;
-  background: rgba(13, 28, 48, 0.8);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--preview-color) 17%, transparent);
-}
-
-:root[data-theme='light'] .group-preview {
-  background: rgba(248, 252, 255, 0.92);
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--bg);
 }
 
 .group-preview header {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--text);
+}
+
+.group-preview header i:first-child {
   color: var(--preview-color);
 }
 
 .group-preview header i:last-child {
   margin-left: auto;
-  color: var(--muted);
+  color: var(--faint);
 }
 
 .group-preview header strong {
-  font-size: 17px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .group-preview > div {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
+  gap: 8px;
 }
 
 .group-preview > div span {
   display: grid;
   place-items: center;
-  height: 50px;
+  height: 48px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--surface-soft);
   color: var(--preview-color);
-  font-size: 21px;
+  font-size: 19px;
 }

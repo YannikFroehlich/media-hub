@@ -1,135 +1,49 @@
 .shortcut-strip {
   display: flex;
   align-items: stretch;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
   padding: 2px 2px 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(123, 145, 172, 0.36) transparent;
-}
-
-.shortcut-strip::-webkit-scrollbar {
-  height: 5px;
-}
-
-.shortcut-strip::-webkit-scrollbar-thumb {
-  border-radius: 9px;
-  background: rgba(123, 145, 172, 0.36);
 }
 
 .shortcut-card {
-  --shortcut-color: var(--group-color, #7c4dff);
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --glow-x: 50%;
-  --glow-y: 50%;
+  --shortcut-color: var(--group-color, var(--text));
   position: relative;
   display: flex;
   flex: 0 0 var(--tile-basis);
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 19px;
+  gap: 16px;
   height: var(--tile-height);
-  padding: 18px 12px 15px;
+  padding: 16px 12px 14px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(
-      circle at 50% 25%,
-      color-mix(in srgb, var(--shortcut-color) 9%, transparent),
-      transparent 44%
-    ),
-    linear-gradient(145deg, rgba(30, 42, 60, 0.42), rgba(14, 22, 36, 0.4));
-  backdrop-filter: blur(var(--blur-sm));
-  -webkit-backdrop-filter: blur(var(--blur-sm));
+  background: var(--surface-soft);
   color: var(--text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  /* The base transition provides a soft return to rest after the pointer leaves.
-     While hovered, transform interpolation is disabled for direct tracking. */
   transition:
-    transform 180ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 160ms ease,
-    background 160ms ease,
-    box-shadow 160ms ease;
+    transform 400ms var(--yf-ease),
+    border-color 300ms var(--yf-ease),
+    background 300ms var(--yf-ease),
+    box-shadow 400ms var(--yf-ease);
 }
 
 /* Cascading entrance for real tiles only — the add-card placeholder and the
    cdk-drag-preview clone would otherwise replay the animation on every render. */
 .shortcut-card:not(.add-card):not(.cdk-drag-preview) {
-  animation: card-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(min(var(--stagger-index, 0), 10) * 45ms);
-}
-
-/* Glossy specular highlight that follows the cursor (see App.updatePointerEffects). */
-.shortcut-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--glow-x) var(--glow-y),
-    rgba(255, 255, 255, 0.22),
-    transparent 55%
-  );
-  opacity: 0;
-  transition: opacity 120ms ease-out;
-  pointer-events: none;
-}
-
-:root[data-theme='light'] .shortcut-card::before {
-  background: radial-gradient(
-    circle at var(--glow-x) var(--glow-y),
-    rgba(10, 30, 60, 0.1),
-    transparent 55%
-  );
-}
-
-.shortcut-card:hover::before {
-  opacity: 1;
-}
-
-// Disable only the cursor-tracking layers; ordinary hover and keyboard focus remain.
-:root[data-style='classic'][data-pointer-effects='off'] :is(.group-card, .shortcut-card)::before {
-  display: none;
-}
-
-:root[data-theme='light'] .shortcut-card {
-  background:
-    radial-gradient(
-      circle at 50% 25%,
-      color-mix(in srgb, var(--shortcut-color) 9%, transparent),
-      transparent 48%
-    ),
-    rgba(255, 255, 255, 0.62);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  animation: card-in 500ms var(--yf-ease) both;
+  animation-delay: calc(min(var(--stagger-index, 0), 10) * 40ms);
 }
 
 .shortcut-card:hover {
   z-index: 1;
-  will-change: transform;
-  transition:
-    transform 0ms linear,
-    border-color 160ms ease,
-    background 160ms ease,
-    box-shadow 160ms ease;
-  border-color: color-mix(in srgb, var(--shortcut-color) 72%, var(--line));
-  background:
-    radial-gradient(
-      circle at 50% 25%,
-      color-mix(in srgb, var(--shortcut-color) 13%, transparent),
-      transparent 50%
-    ),
-    var(--surface-hover);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 0 24px color-mix(in srgb, var(--shortcut-color) 12%, transparent),
-    0 2px 4px -2px rgba(0, 0, 0, 0.28);
-  transform: translateY(-2px) perspective(760px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
-    scale(1.035);
+  border-color: var(--line-strong);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 
 /* Focus visible for shortcut cards: use an inset highlight so it's not clipped by
@@ -137,28 +51,20 @@
 .shortcut-card:focus,
 .shortcut-card:focus-visible {
   outline: none !important;
-  border-color: var(--focus);
-  /* !important is required here: the generic focus rules further up (button:focus
-     and [data-focusable]:focus) also target this element with an !important outer
-     ring, which otherwise always wins regardless of selector specificity and shows
-     up as a second, outer-bleeding border clipped by the group-card's overflow. */
-  box-shadow:
-    inset 0 0 0 3px rgba(55, 165, 255, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  border-color: var(--text);
+  background: var(--surface-strong);
+  box-shadow: inset 0 0 0 1.5px var(--text) !important;
   transform: translateY(-1px);
 }
 
-/* Additional stronger focus state for keyboard navigation */
-.shortcut-card:focus-visible .shortcut-icon {
-  filter: drop-shadow(0 0 12px rgba(55, 165, 255, 0.16));
-}
 .shortcut-card > span:last-child {
   display: block;
   width: 100%;
   overflow: hidden;
   font-size: var(--tile-label-size);
-  font-weight: 550;
-  line-height: 1.1;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -167,11 +73,15 @@
 .shortcut-icon {
   display: grid;
   place-items: center;
-  min-width: 48px;
+  min-width: 44px;
   min-height: 44px;
   color: var(--shortcut-color);
   font-size: var(--tile-icon-size);
-  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--shortcut-color) 35%, transparent));
+  transition: transform 400ms var(--yf-ease);
+}
+
+.shortcut-card:hover .shortcut-icon {
+  transform: scale(1.06);
 }
 
 .website-icon {
@@ -192,9 +102,10 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   margin: auto;
+  border-radius: 10px;
   object-fit: contain;
 }
 
@@ -207,69 +118,73 @@
   top: 9px;
   right: 10px;
   width: auto !important;
-  color: var(--text);
-  font-size: 15px !important;
+  color: var(--muted);
+  font-size: 14px !important;
 }
 
 .shortcut-card.is-disabled {
-  opacity: 0.48;
-  filter: grayscale(0.7);
+  opacity: 0.45;
+  filter: grayscale(1);
 }
 
 .link-broken-badge {
   position: absolute;
   top: 9px;
   left: 10px;
-  color: #ff9418;
-  font-size: 15px;
+  color: var(--warn);
+  font-size: 14px;
 }
 
 .shortcut-card.link-broken {
-  border-color: color-mix(in srgb, #ff9418 55%, var(--line));
+  border-color: color-mix(in srgb, var(--warn) 50%, var(--line));
 }
 
 .shortcut-card.cdk-drag-preview {
-  opacity: 0.94;
-  border-color: var(--shortcut-color);
-  box-shadow:
-    0 18px 45px rgba(0, 0, 0, 0.45),
-    0 0 25px color-mix(in srgb, var(--shortcut-color) 26%, transparent);
-  transform: rotate(2deg) scale(1.02);
+  opacity: 0.96;
+  border-color: var(--line-strong);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  transform: scale(1.02);
 }
 
 .cdk-drag-placeholder:not(.group-placeholder) {
-  opacity: 0.2;
+  opacity: 0.25;
 }
 
 .cdk-drag-animating {
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  transition: transform 220ms var(--yf-ease);
 }
 
 .shortcut-strip.cdk-drop-list-dragging .shortcut-card:not(.cdk-drag-placeholder) {
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  transition: transform 220ms var(--yf-ease);
 }
 
 .shortcut-strip.cdk-drop-list-receiving {
   border-radius: 14px;
-  outline: 2px dashed color-mix(in srgb, var(--group-color, #7c4dff) 55%, transparent);
+  outline: 1.5px dashed var(--line-strong);
   outline-offset: 2px;
 }
 
 .add-card {
-  gap: 12px;
+  gap: 10px;
   border: 1px dashed var(--line-strong);
-  background: var(--surface-soft);
+  background: transparent;
   color: var(--muted);
 }
 
 .add-card > i {
+  color: var(--muted);
+  font-size: 22px;
+  transition: color 200ms ease;
+}
+
+.add-card:hover > i {
   color: var(--text);
-  font-size: 27px;
 }
 
 .add-card > span:last-child {
   color: var(--muted);
-  font-size: 16px;
+  font-size: 13.5px;
   line-height: 1.25;
   white-space: normal;
 }
@@ -278,25 +193,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 35px;
+  gap: 8px;
+  min-height: 28px;
   margin-top: auto;
-  padding-top: 8px;
-  color: var(--muted);
-  font-size: 16px;
+  padding-top: 10px;
+  color: var(--faint);
+  font-size: 13px;
 }
 
 .group-card.layout-compact .shortcut-card {
-  flex-basis: 112px;
-  height: 132px;
-  gap: 12px;
+  flex-basis: 110px;
+  height: 126px;
+  gap: 10px;
 }
 
 .group-card.layout-compact .shortcut-icon {
-  font-size: 32px;
+  font-size: 28px;
 }
 
 .group-card.layout-large .shortcut-card {
   flex-basis: 158px;
-  height: 205px;
+  height: 196px;
 }

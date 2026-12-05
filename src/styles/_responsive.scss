@@ -1,23 +1,10 @@
 @media (max-width: 1440px) {
   .topbar {
-    padding-inline: 34px;
+    padding-inline: 28px;
   }
 
   .dashboard-wrap {
-    padding-inline: 34px;
-  }
-
-  .edit-toggle {
-    min-width: 205px;
-  }
-
-  .edit-toggle span:nth-child(2) {
-    font-size: 14px;
-  }
-
-  .header-button {
-    min-width: 118px;
-    padding-inline: 12px;
+    padding-inline: 28px;
   }
 
   .group-card {
@@ -29,6 +16,7 @@
   .search {
     order: 1;
     flex-basis: 100%;
+    max-width: none;
   }
 
   .dashboard-wrap {
@@ -42,7 +30,7 @@
   }
 
   .group-card {
-    min-height: 300px;
+    min-height: 260px;
   }
 
   .keyboard-hint {
@@ -57,8 +45,8 @@
   }
 
   .topbar {
-    gap: 16px;
-    padding: 22px 18px 18px;
+    gap: 14px;
+    padding: 18px 16px 14px;
   }
 
   .brand {
@@ -68,7 +56,7 @@
 
   .search {
     order: 0;
-    height: 58px;
+    height: 44px;
   }
 
   .header-actions {
@@ -77,23 +65,27 @@
   }
 
   .header-button {
-    min-width: calc(50% - 8px);
-    flex: 1;
+    flex: 1 1 auto;
   }
 
   .edit-toggle {
     width: 100%;
+    justify-content: center;
+  }
+
+  .edit-toggle .switch {
+    margin-left: auto;
   }
 
   .dashboard-wrap {
     flex: none;
     overflow: visible;
-    padding: 8px 18px 28px;
+    padding: 8px 16px 24px;
   }
 
   .group-card {
-    min-height: 278px;
-    padding: 16px 14px 12px;
+    min-height: 248px;
+    padding: 16px 14px 14px;
     border-radius: 16px;
   }
 
@@ -102,8 +94,8 @@
   }
 
   .shortcut-card {
-    flex-basis: 118px;
-    height: 145px;
+    flex-basis: 114px;
+    height: 138px;
   }
 
   .sidepanel {
@@ -151,14 +143,6 @@
 }
 
 @media (max-width: 460px) {
-  .brand-copy strong {
-    font-size: 26px;
-  }
-
-  .brand-copy span {
-    font-size: 15px;
-  }
-
   .header-button {
     min-width: 100%;
   }
@@ -168,16 +152,11 @@
   }
 
   .group-header h2 {
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .group-actions {
     gap: 6px;
-  }
-
-  .group-actions .icon-button {
-    width: 42px;
-    height: 42px;
   }
 
   .icon-picker {
@@ -201,12 +180,12 @@
   }
 
   .group-card {
-    min-height: 365px;
+    min-height: 340px;
   }
 
   .shortcut-card {
     flex-basis: 158px;
-    height: 195px;
+    height: 190px;
   }
 }
 
@@ -226,25 +205,13 @@
   .shortcut-card:focus-visible {
     transform: none;
   }
-
-  // Preserve the glass style's explicit hover response on Windows, using the
-  // same restrained timing and uniform scale as the normal-motion treatment.
-  :root[data-style='liquid-glass'] .shortcut-card {
-    transition-duration: 180ms !important;
-  }
 }
 
 @media (any-hover: none) {
-  .group-card::before,
-  .shortcut-card::before {
-    display: none;
-  }
-
   :root .group-card:hover,
   :root .shortcut-card:hover,
   :root .shortcut-card:focus,
-  :root .shortcut-card:focus-visible,
-  :root[data-style='liquid-glass'] .shortcut-card:is(:hover, :focus-visible) {
+  :root .shortcut-card:focus-visible {
     transform: none;
   }
 }

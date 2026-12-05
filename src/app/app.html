@@ -9,17 +9,17 @@
   ></div>
 
   <header class="topbar">
-    <span appLiquidGlass class="liquid-glass-effect" aria-hidden="true"></span>
-    <span class="liquid-glass-tint" aria-hidden="true"></span>
-    <span class="liquid-glass-shine" aria-hidden="true"></span>
-
     <div class="brand" aria-label="Media Hub">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="assets/brand/yf-logo.png" alt="" width="50" height="50" />
-      </span>
-      <span class="brand-copy">
-        <strong>Media Hub</strong>
-      </span>
+      <a class="yf-mark" href="https://my.yfserver.de" title="Alle Apps">yfserver<span>.</span></a>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <a class="brand-app" href="./" aria-label="Media Hub Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="icon.svg" alt="" width="24" height="24" />
+        </span>
+        <span class="brand-copy">
+          <strong>Media Hub</strong>
+        </span>
+      </a>
     </div>
 
     <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -- mouse convenience; the input itself is keyboard-focusable -->
@@ -176,10 +176,6 @@
               [style.--group-color]="group.color"
               [style.--stagger-index]="groupIdx"
             >
-              <span class="liquid-glass-effect" aria-hidden="true"></span>
-              <span class="liquid-glass-tint" aria-hidden="true"></span>
-              <span class="liquid-glass-shine" aria-hidden="true"></span>
-
               <div class="group-placeholder" *cdkDragPlaceholder></div>
               <header class="group-header">
                 @if (store.editMode()) {
@@ -257,9 +253,6 @@
                       (click)="activateShortcut(group, shortcut, $event)"
                       (keydown)="keyboardMoveShortcut(group.id, shortcut.id, $event)"
                     >
-                      <span class="liquid-glass-tint" aria-hidden="true"></span>
-                      <span class="liquid-glass-shine" aria-hidden="true"></span>
-
                       @if (store.editMode()) {
                         <span class="card-menu" aria-hidden="true"
                           ><i class="fa-solid fa-ellipsis-vertical"></i
@@ -305,8 +298,6 @@
                     data-focusable
                     (click)="openShortcutPanel(group.id, undefined, $event)"
                   >
-                    <span class="liquid-glass-tint" aria-hidden="true"></span>
-                    <span class="liquid-glass-shine" aria-hidden="true"></span>
                     <i class="fa-solid fa-plus" aria-hidden="true"></i>
                     <span>Verknüpfung<br />hinzufügen</span>
                   </button>
@@ -345,6 +336,13 @@
         </button>
       </section>
     }
+
+    <footer class="yf-foot hub-footer">
+      <span>Media Hub · <a href="https://my.yfserver.de">my.yfserver.de</a></span>
+      <button type="button" class="yf-link footer-help-link" (click)="openKeyboardHelp()">
+        Tastaturkürzel <kbd class="yf-kbd">?</kbd>
+      </button>
+    </footer>
   </main>
 
   @if (store.editMode() && store.settings().showKeyboardHint) {
@@ -431,10 +429,6 @@
       cdkTrapFocus
       [cdkTrapFocusAutoCapture]="true"
     >
-      <span appLiquidGlass class="liquid-glass-effect" aria-hidden="true"></span>
-      <span class="liquid-glass-tint" aria-hidden="true"></span>
-      <span class="liquid-glass-shine" aria-hidden="true"></span>
-
       <header class="panel-header">
         <div>
           <span class="eyebrow">Media Hub</span>

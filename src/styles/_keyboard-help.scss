@@ -3,9 +3,10 @@
   position: fixed;
   z-index: 60;
   inset: 0;
-  background: rgba(0, 4, 12, 0.32);
-  backdrop-filter: blur(1px);
-  animation: fade-in 180ms ease-out both;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fade-in 180ms var(--yf-ease) both;
 }
 
 .keyboard-help {
@@ -14,13 +15,13 @@
   left: 50%;
   top: 12%;
   transform: translateX(-50%);
-  width: min(880px, calc(100vw - 48px));
-  border-radius: 14px;
+  width: min(680px, calc(100vw - 48px));
+  border-radius: var(--radius-xl);
   background: var(--surface-strong);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   box-shadow: var(--shadow);
-  padding: 18px;
-  animation: panel-in 180ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  padding: 22px 24px;
+  animation: fade-in 200ms var(--yf-ease) both;
 }
 
 .keyboard-help-header {
@@ -28,25 +29,34 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
 .keyboard-help-header h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .keyboard-help-content {
-  padding: 8px 4px;
+  padding: 4px 0;
   color: var(--muted);
+  font-size: 14px;
 }
 
 .keyboard-help dl {
   display: grid;
-  grid-template-columns: 80px 1fr;
+  grid-template-columns: auto 1fr;
   gap: 10px 18px;
   align-items: center;
+  margin: 0;
+}
+
+.kb-row {
+  display: contents;
 }
 
 .kb-row dt {
@@ -58,7 +68,10 @@
 }
 
 .kb-note {
-  margin-top: 12px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
   color: var(--faint);
   font-size: 13px;
+  line-height: 1.5;
 }

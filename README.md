@@ -5,7 +5,7 @@ Media Hub ist ein lokales, TV-taugliches Dashboard für Medien, Websites und hä
 ## Enthaltene Funktionen
 
 - mehrere Dashboard-Profile mit eigenen Gruppen und eigenem Erscheinungsbild, umschaltbar über die Einstellungen
-- responsives 16:9-Dashboard mit Dark- und Light-Theme sowie den Stilen Klassisch, Liquid Glass, Minimalistisch, Elegant und Elegant 3D
+- responsives 16:9-Dashboard im ruhigen yfserver.de-Design mit Dark- und Light-Theme (manuell oder automatisch nach Tageszeit)
 - Gruppen und Verknüpfungen erstellen, bearbeiten, löschen und per Drag-and-drop sortieren
 - sichere URL- und Sucheingabe mit konfigurierbarer Suchmaschine; Präfixe wie `yt`, `wiki`, `ddg`, `g` oder `maps` leiten die Suche an den jeweiligen Dienst weiter, die Eingabe filtert zugleich das Dashboard
 - Font-Awesome-Iconkatalog, Website-Icons, eigene Icon-Klassen und frei wählbare Akzentfarben

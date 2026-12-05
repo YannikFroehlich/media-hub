@@ -42,11 +42,6 @@ function createDefaultProfileContent(): Pick<Profile, 'settings' | 'groups'> {
   return {
     settings: {
       theme: 'dark',
-      visualStyle: 'classic',
-      classicPointerEffects: true,
-      liquidGlassBackgroundImage: '',
-      liquidGlassGroupBlur: 3,
-      liquidGlassShortcutBlur: 0,
       displayMode: 'standard',
       defaultOpenBehavior: 'same-tab',
       searchEngine: {

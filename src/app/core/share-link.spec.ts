@@ -4,9 +4,8 @@ import { createDefaultConfig } from './default-config';
 import { createShareLink, readShareHash } from './share-link';
 
 describe('share link', () => {
-  it('round-trips the config through the URL hash without the background image', async () => {
+  it('round-trips the config through the URL hash', async () => {
     const config = createDefaultConfig();
-    config.profiles[0].settings.liquidGlassBackgroundImage = 'data:image/png;base64,AAAA';
 
     const link = await createShareLink(config, 'https://hub.example/');
     const url = new URL(link);
@@ -14,7 +13,6 @@ describe('share link', () => {
     expect(url.origin + url.pathname).toBe('https://hub.example/');
     const restored = await readShareHash(url.hash);
     expect(restored?.profiles[0].groups).toEqual(parseConfig(config).profiles[0].groups);
-    expect(restored?.profiles[0].settings.liquidGlassBackgroundImage).toBe('');
   });
 
   it('ignores ordinary hashes', async () => {

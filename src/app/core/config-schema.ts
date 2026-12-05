@@ -4,8 +4,6 @@ import * as z from 'zod/mini';
 import { ExportEnvelope, MediaHubConfig } from './models';
 
 export const SHORTCUTS_PER_GROUP_LIMIT = 50;
-export const LIQUID_GLASS_BACKGROUND_DATA_LIMIT = 1_400_000;
-export const LIQUID_GLASS_BLUR_MAX = 20;
 export const PROFILE_LIMIT = 8;
 export const SCREENSAVER_IMAGE_LIMIT = 20;
 
@@ -27,16 +25,6 @@ const shortcutIconSchema = z.discriminatedUnion('kind', [
   fontAwesomeIconSchema,
   z.object({ kind: z.literal('website') }),
 ]);
-const liquidGlassBackgroundSchema = z.union([
-  z.literal(''),
-  z
-    .string()
-    .check(
-      z.maxLength(LIQUID_GLASS_BACKGROUND_DATA_LIMIT),
-      z.regex(/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/),
-    ),
-]);
-
 const httpUrlSchema = z.string().check(
   z.maxLength(2048),
   z.refine((value) => {
@@ -48,8 +36,6 @@ const httpUrlSchema = z.string().check(
     }
   }, 'Nur HTTP(S)-Adressen ohne Zugangsdaten sind erlaubt.'),
 );
-const blurSchema = z.int().check(z.gte(0), z.lte(LIQUID_GLASS_BLUR_MAX));
-
 const shortcutSchema = z.object({
   id: idSchema,
   name: nameSchema(48),
@@ -78,14 +64,6 @@ const groupsArraySchema = z.array(groupSchema).check(z.maxLength(30));
 
 const settingsSchema = z.object({
   theme: z.enum(['dark', 'light']),
-  visualStyle: z._default(
-    z.enum(['classic', 'liquid-glass', 'minimalist', 'elegant', 'elegant-3d']),
-    'classic',
-  ),
-  classicPointerEffects: z._default(z.boolean(), true),
-  liquidGlassBackgroundImage: z._default(liquidGlassBackgroundSchema, ''),
-  liquidGlassGroupBlur: z._default(blurSchema, 3),
-  liquidGlassShortcutBlur: z._default(blurSchema, 0),
   displayMode: z._default(z.enum(['standard', 'tv']), 'standard'),
   defaultOpenBehavior: z.enum(['same-tab', 'new-tab']),
   searchEngine: z.object({

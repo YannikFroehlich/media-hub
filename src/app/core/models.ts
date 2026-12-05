@@ -1,5 +1,4 @@
 export type Theme = 'dark' | 'light';
-export type VisualStyle = 'classic' | 'liquid-glass' | 'minimalist' | 'elegant' | 'elegant-3d';
 export type OpenBehavior = 'inherit' | 'same-tab' | 'new-tab';
 export type GroupLayout = 'compact' | 'standard' | 'large';
 export type DisplayMode = 'standard' | 'tv';
@@ -41,11 +40,6 @@ export interface HubGroup {
 
 export interface GlobalSettings {
   theme: Theme;
-  visualStyle: VisualStyle;
-  classicPointerEffects: boolean;
-  liquidGlassBackgroundImage: string;
-  liquidGlassGroupBlur: number;
-  liquidGlassShortcutBlur: number;
   displayMode: DisplayMode;
   defaultOpenBehavior: Exclude<OpenBehavior, 'inherit'>;
   searchEngine: {

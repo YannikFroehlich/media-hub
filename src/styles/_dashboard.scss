@@ -1,11 +1,13 @@
 .dashboard-wrap {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
   width: min(1920px, 100%);
   margin: 0 auto;
-  padding: 14px clamp(30px, 3vw, 56px) 28px;
+  padding: 10px clamp(24px, 3vw, 48px) 24px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -14,210 +16,127 @@
 .dashboard {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 24px;
+  gap: 16px;
 }
 
 .group-card {
-  --group-color: #18b9ff;
-  --group-glow-x: 50%;
-  --group-glow-y: 35%;
+  --group-color: var(--muted);
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: clamp(286px, 31vh, 330px);
-  padding: 20px 22px 17px;
+  min-height: clamp(260px, 29vh, 310px);
+  padding: 20px 22px 18px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--group-color) 24%, var(--line-strong));
+  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background:
-    radial-gradient(
-      circle at 30% 0%,
-      color-mix(in srgb, var(--group-color) 10%, transparent),
-      transparent 48%
-    ),
-    linear-gradient(135deg, rgba(16, 24, 38, 0.5), rgba(9, 15, 26, 0.42));
-  backdrop-filter: blur(var(--blur-md)) saturate(1.5);
-  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(1.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    var(--shadow-md),
-    0 0 46px -30px color-mix(in srgb, var(--group-color) 70%, transparent);
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
   transition:
-    border-color 280ms ease,
-    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-  animation: card-in 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(min(var(--stagger-index, 0), 8) * 70ms);
-}
-
-/* The broad group glow shares the live pointer position with nested shortcuts. */
-.group-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(
-      circle 320px at var(--group-glow-x) var(--group-glow-y),
-      color-mix(in srgb, var(--group-color) 16%, transparent),
-      color-mix(in srgb, var(--group-color) 5%, transparent) 44%,
-      transparent 72%
-    ),
-    linear-gradient(
-      115deg,
-      transparent 26%,
-      color-mix(in srgb, var(--group-color) 7%, transparent) 50%,
-      transparent 72%
-    );
-  opacity: 0;
-  transition: opacity 140ms ease-out;
-  pointer-events: none;
-  will-change: opacity;
-}
-
-.group-card:hover::before {
-  opacity: 1;
-}
-
-.group-card.cdk-drag-preview::before {
-  opacity: 0.72;
-}
-
-:root[data-theme='light'] .group-card::before {
-  background:
-    radial-gradient(
-      circle 320px at var(--group-glow-x) var(--group-glow-y),
-      color-mix(in srgb, var(--group-color) 11%, transparent),
-      color-mix(in srgb, var(--group-color) 3%, transparent) 44%,
-      transparent 72%
-    ),
-    linear-gradient(
-      115deg,
-      transparent 26%,
-      color-mix(in srgb, var(--group-color) 4%, transparent) 50%,
-      transparent 72%
-    );
-}
-
-:root[data-theme='light'] .group-card {
-  border-color: color-mix(in srgb, var(--group-color) 20%, var(--line-strong));
-  background:
-    radial-gradient(
-      circle at 30% 0%,
-      color-mix(in srgb, var(--group-color) 10%, transparent),
-      transparent 50%
-    ),
-    rgba(255, 255, 255, 0.58);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    var(--shadow-md);
+    border-color 450ms var(--yf-ease),
+    box-shadow 450ms var(--yf-ease),
+    transform 450ms var(--yf-ease);
+  animation: card-in 600ms var(--yf-ease) both;
+  animation-delay: calc(min(var(--stagger-index, 0), 8) * 60ms);
 }
 
 .group-card.accent-background {
   background:
     radial-gradient(
-      circle at 25% 10%,
-      color-mix(in srgb, var(--group-color) 24%, transparent),
-      transparent 52%
+      circle at 18% 0%,
+      color-mix(in srgb, var(--group-color) 11%, transparent),
+      transparent 55%
     ),
-    linear-gradient(135deg, rgba(16, 24, 38, 0.56), rgba(9, 15, 26, 0.46));
-}
-
-:root[data-theme='light'] .group-card.accent-background {
-  background:
-    radial-gradient(
-      circle at 25% 10%,
-      color-mix(in srgb, var(--group-color) 20%, transparent),
-      transparent 52%
-    ),
-    rgba(255, 255, 255, 0.6);
+    var(--surface);
+  border-color: color-mix(in srgb, var(--group-color) 24%, var(--line));
 }
 
 .group-card.layout-compact {
-  min-height: 255px;
+  min-height: 230px;
 }
 
 .group-card.layout-large {
-  min-height: 375px;
+  min-height: 355px;
 }
 
 .group-card:hover {
-  border-color: color-mix(in srgb, var(--group-color) 34%, var(--line-strong));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    var(--shadow-md),
-    0 12px 38px -30px color-mix(in srgb, var(--group-color) 58%, transparent);
-  transform: translateY(-1px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 
-:root[data-theme='light'] .group-card:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.68),
-    var(--shadow-md),
-    0 12px 36px -30px color-mix(in srgb, var(--group-color) 42%, transparent);
+.group-card.accent-background:hover {
+  border-color: color-mix(in srgb, var(--group-color) 36%, var(--line));
 }
 
 .group-card.cdk-drag-preview {
-  border-color: color-mix(in srgb, var(--group-color) 60%, var(--line-strong));
-  box-shadow: 0 22px 70px color-mix(in srgb, var(--group-color) 22%, rgba(0, 0, 0, 0.5));
-  transform: rotate(0.7deg) scale(1.01);
-  /* The preview is a freshly cloned node — skip the entrance replay it would
-     otherwise trigger the instant a drag starts. */
+  border-color: var(--line-strong);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  transform: scale(1.01);
   animation: none;
 }
 
 .group-placeholder {
-  min-height: 300px;
-  border: 1px dashed color-mix(in srgb, var(--group-color) 50%, var(--line-strong));
+  min-height: 260px;
+  border: 1px dashed var(--line-strong);
   border-radius: var(--radius-xl);
-  background: color-mix(in srgb, var(--group-color) 8%, transparent);
+  background: var(--surface-soft);
 }
 
 .group-header {
   display: flex;
   align-items: center;
-  min-height: 50px;
-  gap: 13px;
-  padding: 0 1px 13px;
+  min-height: 38px;
+  gap: 12px;
+  padding: 0 2px 14px;
 }
 
 .group-header h2 {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   margin: 0;
-  color: var(--group-color);
+  color: var(--text);
   font-size: var(--group-title-size);
-  font-weight: 680;
-  line-height: 1;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .group-header h2 i {
-  width: 32px;
+  width: 24px;
   text-align: center;
-  font-size: 27px;
+  color: var(--group-color);
+  font-size: 19px;
 }
 
 .group-description {
   min-width: 0;
-  margin: 1px 0 0;
+  margin: 0;
   overflow: hidden;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13.5px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .drag-handle {
-  width: 28px;
-  height: 44px;
-  margin-left: -7px;
+  width: 26px;
+  height: 36px;
+  margin-left: -6px;
   border: 0;
   background: transparent;
-  color: #a8b2c0;
-  font-size: 25px;
+  color: var(--faint);
+  font-size: 18px;
   cursor: grab;
+  transition: color 200ms ease;
+}
+
+.drag-handle:hover {
+  color: var(--text);
 }
 
 .drag-handle:active {
@@ -226,7 +145,7 @@
 
 .group-actions {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   margin-left: auto;
 }
 
@@ -236,36 +155,69 @@
 
 .empty-dashboard {
   display: flex;
-  min-height: 62vh;
+  min-height: 58vh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 30px;
+  padding: 36px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-xl);
   background: var(--surface);
-  backdrop-filter: blur(var(--blur-md));
-  -webkit-backdrop-filter: blur(var(--blur-md));
   text-align: center;
 }
 
 .empty-dashboard > span {
   display: grid;
   place-items: center;
-  width: 86px;
-  height: 86px;
-  border-radius: 24px;
-  background: rgba(56, 130, 246, 0.13);
-  color: #4fa8ff;
-  font-size: 36px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 24px;
 }
 
 .empty-dashboard h1 {
-  margin: 24px 0 8px;
+  margin: 20px 0 8px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
 }
 
 .empty-dashboard p {
   margin: 0 0 24px;
   color: var(--muted);
-  font-size: 18px;
+  font-size: 15px;
+}
+
+.empty-dashboard .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hub-footer {
+  margin: auto 0 0;
+  padding-top: 20px;
+}
+
+.dashboard + .hub-footer,
+.empty-dashboard + .hub-footer {
+  margin-top: 32px;
+}
+
+.footer-help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
 }

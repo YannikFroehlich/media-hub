@@ -27,13 +27,11 @@ import { startGamepadNavigation } from './core/gamepad';
 import { handleWebsiteIconError, handleWebsiteIconLoad, iconClass } from './core/icons';
 import { MediaHubStore } from './core/media-hub.store';
 import { HubGroup, MediaHubConfig, Shortcut, WeatherSnapshot } from './core/models';
-import { PointerEffects } from './core/pointer-effects';
 import { readShareHash } from './core/share-link';
 import { spatialNavigate } from './core/spatial-navigation';
 import { UrlResolver } from './core/url-resolver';
 import { WeatherService } from './core/weather.service';
 import { WebsiteIconResolver } from './core/website-icon-resolver';
-import { LiquidGlassDirective } from './liquid-glass.directive';
 import { GroupPanel } from './panels/group-panel';
 import { SettingsPanel } from './panels/settings-panel';
 import { ShortcutPanel } from './panels/shortcut-panel';
@@ -49,7 +47,6 @@ const UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
 @Component({
   selector: 'app-root',
   imports: [
-    LiquidGlassDirective,
     CdkDropList,
     CdkDropListGroup,
     CdkDrag,
@@ -172,8 +169,8 @@ export class App {
     this.watchForUpdates();
     this.importFromShareLink();
     // Not a @HostListener: that would run change detection for the whole dashboard on every
-    // pointer move, although the handler only writes inline styles and (rarely changing) signals.
-    const onPointerMove = (event: MouseEvent) => this.handlePointerActivity(event);
+    // pointer move, although the handler only resets the idle timer.
+    const onPointerMove = () => this.armCursorIdleTimer();
     this.document.addEventListener('mousemove', onPointerMove, { passive: true });
     inject(DestroyRef).onDestroy(() =>
       this.document.removeEventListener('mousemove', onPointerMove),
@@ -505,12 +502,6 @@ export class App {
     }
   }
 
-  private handlePointerActivity(event: MouseEvent): void {
-    this.armCursorIdleTimer();
-    if (this.pointerEffectsActive()) this.pointerEffects.update(event);
-    else this.pointerEffects.reset();
-  }
-
   @HostListener('document:click', ['$event'])
   protected handleGlobalClick(event: MouseEvent): void {
     if (!this.weatherDetailsOpen()) return;
@@ -545,11 +536,7 @@ export class App {
   protected armCursorIdleTimer(): void {
     this.cursorIdle.set(false);
     if (this.idleTimer !== null) window.clearTimeout(this.idleTimer);
-    if (this.store.settings().visualStyle === 'minimalist') {
-      this.idleTimer = null;
-    } else {
-      this.idleTimer = window.setTimeout(() => this.cursorIdle.set(true), 3000);
-    }
+    this.idleTimer = window.setTimeout(() => this.cursorIdle.set(true), 3000);
     this.armScreensaverTimer();
   }
 
@@ -652,32 +639,16 @@ export class App {
     window.setTimeout(() => this.liveMessage.set(message), 20);
   }
 
-  private readonly pointerEffects = new PointerEffects();
-
   private refreshVisualEffects(): void {
     this.armCursorIdleTimer();
-    if (!this.pointerEffectsActive()) this.pointerEffects.reset();
     this.updateFocusGlider(this.document.activeElement as HTMLElement | null);
-  }
-
-  /** Tilt + pointer light: optional in the classic style, built into Elegant 3D. */
-  private pointerEffectsActive(): boolean {
-    const settings = this.store.settings();
-    return (
-      settings.visualStyle === 'elegant-3d' ||
-      (settings.visualStyle === 'classic' && settings.classicPointerEffects)
-    );
   }
 
   private updateFocusGlider(target: HTMLElement | null): void {
     // The search pill already has its own deliberate, understated focus treatment
     // (see `.search input:focus-visible` / `.search:focus-within` in styles.scss) —
     // the glider's glow would just re-add the thick ring that styling exists to avoid.
-    if (
-      this.store.settings().visualStyle === 'minimalist' ||
-      !target?.matches?.('[data-focusable]') ||
-      target.closest('.search')
-    ) {
+    if (!target?.matches?.('[data-focusable]') || target.closest('.search')) {
       this.focusGlider.update((state) => ({ ...state, visible: false }));
       return;
     }

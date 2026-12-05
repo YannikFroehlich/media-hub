@@ -56,29 +56,8 @@ export class MediaHubStore {
       const settings = this.settings();
       const root = document.documentElement;
       root.setAttribute('data-theme', this.effectiveTheme());
-      root.setAttribute('data-style', settings.visualStyle);
-      root.setAttribute('data-pointer-effects', settings.classicPointerEffects ? 'on' : 'off');
       root.setAttribute('data-display-mode', settings.displayMode);
       root.setAttribute('data-contrast', settings.highContrast ? 'high' : 'normal');
-      root.style.setProperty(
-        '--liquid-group-blur-filter',
-        `blur(${settings.liquidGlassGroupBlur}px)`,
-      );
-      root.style.setProperty(
-        '--liquid-shortcut-blur-filter',
-        settings.liquidGlassShortcutBlur ? `blur(${settings.liquidGlassShortcutBlur}px)` : 'none',
-      );
-
-      if (settings.liquidGlassBackgroundImage) {
-        root.setAttribute('data-liquid-background', 'custom');
-        root.style.setProperty(
-          '--liquid-background-image',
-          `url("${settings.liquidGlassBackgroundImage}")`,
-        );
-      } else {
-        root.setAttribute('data-liquid-background', 'default');
-        root.style.removeProperty('--liquid-background-image');
-      }
     });
   }
 

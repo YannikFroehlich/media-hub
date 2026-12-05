@@ -3,8 +3,6 @@
     <section class="preview-section">
       <span class="field-label">Vorschau</span>
       <div class="shortcut-card preview-card" [style.--shortcut-color]="form.controls.color.value">
-        <span class="liquid-glass-tint" aria-hidden="true"></span>
-        <span class="liquid-glass-shine" aria-hidden="true"></span>
         @if (form.controls.useWebsiteIcon.value) {
           <span class="shortcut-icon website-icon" aria-hidden="true">
             <i class="fa-solid fa-globe favicon-fallback"></i>
