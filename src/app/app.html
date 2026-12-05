@@ -16,6 +16,7 @@
     <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -- mouse convenience; the input itself is keyboard-focusable -->
     <form
       class="search"
+      [class.open]="suggestionsOpen()"
       role="search"
       (click)="searchInput.focus()"
       (submit)="$event.preventDefault(); submitSearch()"
@@ -26,11 +27,41 @@
         data-focusable
         type="search"
         autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="search-suggestions"
+        [attr.aria-expanded]="suggestionsOpen()"
+        [attr.aria-activedescendant]="
+          selectedSuggestionIndex() >= 0 ? 'search-sug-' + selectedSuggestionIndex() : null
+        "
         aria-label="Suchen oder URL eingeben"
         placeholder="Suchen oder URL eingeben"
-        (input)="searchQuery.set(searchInput.value)"
+        (input)="handleSearchInput(searchInput.value)"
+        (focus)="handleSearchFocus()"
+        (blur)="handleSearchBlur()"
+        (keydown)="handleSearchKeydown($event)"
       />
       <kbd>/</kbd>
+      @if (suggestionsOpen()) {
+        <ul
+          id="search-suggestions"
+          class="search-suggest"
+          role="listbox"
+          aria-label="Suchvorschläge"
+        >
+          @for (item of searchSuggestions(); track item; let idx = $index) {
+            <li
+              role="option"
+              [id]="'search-sug-' + idx"
+              [attr.aria-selected]="selectedSuggestionIndex() === idx"
+              (mousedown)="pickSuggestion($event, item)"
+            >
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      }
     </form>
 
     <div class="header-actions">

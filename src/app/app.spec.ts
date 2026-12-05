@@ -517,4 +517,84 @@ describe('App', () => {
     expect(savedSettings.weatherLat).toBe(52.5);
     expect(compiled.querySelector('.weather-widget')).toBeTruthy();
   });
+
+  it('shows search suggestions while typing and supports keyboard and click selection', async () => {
+    const store = TestBed.inject(MediaHubStore);
+    store.updateSettings({ ...store.settings(), defaultOpenBehavior: 'new-tab' });
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve(['wetter heute', 'wetter morgen']),
+      }),
+    );
+
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const input = compiled.querySelector<HTMLInputElement>('.search input')!;
+
+    input.focus();
+    input.value = 'wetter';
+    input.dispatchEvent(new Event('input'));
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(compiled.querySelectorAll('.search-suggest li')).toHaveLength(2);
+    });
+    expect(compiled.querySelector('.search.open')).toBeTruthy();
+
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    fixture.detectChanges();
+    expect(input.value).toBe('wetter heute');
+    expect(compiled.querySelector('.search-suggest li')?.getAttribute('aria-selected')).toBe(
+      'true',
+    );
+
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    fixture.detectChanges();
+    expect(input.value).toBe('wetter');
+
+    const secondOption = compiled.querySelectorAll<HTMLLIElement>('.search-suggest li')[1];
+    secondOption.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(open).toHaveBeenCalledWith(
+      'https://www.google.com/search?q=wetter%20morgen',
+      '_blank',
+      'noopener,noreferrer',
+    );
+    expect(compiled.querySelector('.search-suggest')).toBeNull();
+    open.mockRestore();
+  });
+
+  it('closes search suggestions when pressing Escape', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve(['wetter heute']),
+      }),
+    );
+
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const input = compiled.querySelector<HTMLInputElement>('.search input')!;
+
+    input.focus();
+    input.value = 'wetter';
+    input.dispatchEvent(new Event('input'));
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(compiled.querySelectorAll('.search-suggest li')).toHaveLength(1);
+    });
+
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+
+    expect(compiled.querySelector('.search-suggest')).toBeNull();
+  });
 });

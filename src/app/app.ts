@@ -27,6 +27,7 @@ import { startGamepadNavigation } from './core/gamepad';
 import { handleWebsiteIconError, handleWebsiteIconLoad, iconClass } from './core/icons';
 import { MediaHubStore } from './core/media-hub.store';
 import { HubGroup, MediaHubConfig, Shortcut, WeatherSnapshot } from './core/models';
+import { SearchSuggestService } from './core/search-suggest.service';
 import { readShareHash } from './core/share-link';
 import { spatialNavigate } from './core/spatial-navigation';
 import { UrlResolver } from './core/url-resolver';
@@ -43,6 +44,7 @@ const SCREENSAVER_IDLE_MS = 5 * 60 * 1000;
 const LINK_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const LINK_CHECK_TIMEOUT_MS = 6000;
 const UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
+const SUGGEST_DEBOUNCE_MS = 90;
 
 @Component({
   selector: 'app-root',
@@ -67,6 +69,7 @@ const UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
 export class App {
   protected readonly store = inject(MediaHubStore);
   private readonly resolver = inject(UrlResolver);
+  private readonly searchSuggest = inject(SearchSuggestService);
   private readonly websiteIconResolver = inject(WebsiteIconResolver);
   private readonly weatherService = inject(WeatherService);
   protected readonly confirm = inject(ConfirmService);
@@ -88,6 +91,13 @@ export class App {
   protected readonly screensaverActive = signal(false);
   protected readonly weatherDetailsOpen = signal(false);
   protected readonly searchQuery = signal('');
+  protected readonly searchSuggestions = signal<string[]>([]);
+  protected readonly selectedSuggestionIndex = signal(-1);
+  protected readonly suggestionsOpen = computed(() => this.searchSuggestions().length > 0);
+  private typedSearchQuery = '';
+  private suggestTimer: ReturnType<typeof setTimeout> | null = null;
+  private suggestBlurTimer: ReturnType<typeof setTimeout> | null = null;
+  private suggestAbort: AbortController | null = null;
   protected readonly pinDigits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
   /** Kiosk lock: the PIN unlocks editing until the screensaver starts or the page reloads. */
   private readonly kioskUnlocked = signal(false);
@@ -162,9 +172,10 @@ export class App {
     // pointer move, although the handler only resets the idle timer.
     const onPointerMove = () => this.armCursorIdleTimer();
     this.document.addEventListener('mousemove', onPointerMove, { passive: true });
-    inject(DestroyRef).onDestroy(() =>
-      this.document.removeEventListener('mousemove', onPointerMove),
-    );
+    inject(DestroyRef).onDestroy(() => {
+      this.document.removeEventListener('mousemove', onPointerMove);
+      this.cancelPendingSuggestions();
+    });
   }
 
   // The dashboard often stays open for days on a TV, so it never navigates and the service
@@ -330,8 +341,9 @@ export class App {
     this.refreshSunTimes();
   }
 
-  protected submitSearch(): void {
-    const input = this.searchInput?.nativeElement.value ?? '';
+  protected submitSearch(explicitInput?: string): void {
+    const input = explicitInput ?? this.searchInput?.nativeElement.value ?? '';
+    this.closeSuggestions();
     const destination = this.resolver.resolve(
       input,
       this.store.settings().searchEngine.urlTemplate,
@@ -342,6 +354,114 @@ export class App {
       return;
     }
     this.navigate(destination, this.store.settings().defaultOpenBehavior);
+  }
+
+  protected handleSearchInput(value: string): void {
+    this.typedSearchQuery = value;
+    this.searchQuery.set(value);
+    this.selectedSuggestionIndex.set(-1);
+    if (!value.trim()) {
+      this.closeSuggestions();
+      return;
+    }
+    this.scheduleSuggestions(value);
+  }
+
+  protected handleSearchFocus(): void {
+    if (this.suggestBlurTimer !== null) {
+      window.clearTimeout(this.suggestBlurTimer);
+      this.suggestBlurTimer = null;
+    }
+    const value = this.searchInput?.nativeElement.value ?? '';
+    if (value.trim()) {
+      this.typedSearchQuery = value;
+      this.scheduleSuggestions(value);
+    }
+  }
+
+  protected handleSearchBlur(): void {
+    if (this.suggestBlurTimer !== null) window.clearTimeout(this.suggestBlurTimer);
+    this.suggestBlurTimer = window.setTimeout(() => {
+      this.suggestBlurTimer = null;
+      this.closeSuggestions();
+    }, 120);
+  }
+
+  protected handleSearchKeydown(event: KeyboardEvent): void {
+    const suggestions = this.searchSuggestions();
+    if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && suggestions.length > 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      const total = suggestions.length + 1; // +1 returns to the originally typed text
+      const current = this.selectedSuggestionIndex();
+      const next = ((current + 1 + (event.key === 'ArrowDown' ? 1 : -1) + total) % total) - 1;
+      this.selectedSuggestionIndex.set(next);
+      const nextText = next >= 0 ? suggestions[next] : this.typedSearchQuery;
+      if (this.searchInput) this.searchInput.nativeElement.value = nextText;
+      this.searchQuery.set(nextText);
+      return;
+    }
+    if (event.key === 'Escape' && suggestions.length > 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.closeSuggestions();
+      return;
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.submitSearch();
+    }
+  }
+
+  protected pickSuggestion(event: MouseEvent, suggestion: string): void {
+    event.preventDefault();
+    if (this.searchInput) this.searchInput.nativeElement.value = suggestion;
+    this.searchQuery.set(suggestion);
+    this.submitSearch(suggestion);
+  }
+
+  private scheduleSuggestions(query: string): void {
+    if (this.suggestTimer !== null) window.clearTimeout(this.suggestTimer);
+    this.suggestTimer = window.setTimeout(() => {
+      this.suggestTimer = null;
+      void this.loadSuggestions(query);
+    }, SUGGEST_DEBOUNCE_MS);
+  }
+
+  private async loadSuggestions(query: string): Promise<void> {
+    this.suggestAbort?.abort();
+    const controller = new AbortController();
+    this.suggestAbort = controller;
+    const results = await this.searchSuggest.fetchSuggestions(query, controller.signal);
+    if (controller.signal.aborted) return;
+    if (
+      this.typedSearchQuery !== query ||
+      this.document.activeElement !== this.searchInput?.nativeElement
+    ) {
+      return;
+    }
+    this.searchSuggestions.set(results);
+    this.selectedSuggestionIndex.set(-1);
+  }
+
+  private closeSuggestions(): void {
+    this.cancelPendingSuggestions();
+    this.searchSuggestions.set([]);
+    this.selectedSuggestionIndex.set(-1);
+  }
+
+  private cancelPendingSuggestions(): void {
+    if (this.suggestTimer !== null) {
+      window.clearTimeout(this.suggestTimer);
+      this.suggestTimer = null;
+    }
+    if (this.suggestBlurTimer !== null) {
+      window.clearTimeout(this.suggestBlurTimer);
+      this.suggestBlurTimer = null;
+    }
+    this.suggestAbort?.abort();
+    this.suggestAbort = null;
   }
 
   protected activateShortcut(group: HubGroup, shortcut: Shortcut, event: Event): void {

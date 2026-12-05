@@ -7,7 +7,7 @@ Media Hub ist ein lokales, TV-taugliches Dashboard für Medien, Websites und hä
 - mehrere Dashboard-Profile mit eigenen Gruppen und eigenem Erscheinungsbild, umschaltbar über die Einstellungen
 - responsives 16:9-Dashboard im ruhigen yfserver.de-Design mit Dark- und Light-Theme (manuell oder automatisch nach Tageszeit)
 - Gruppen und Verknüpfungen erstellen, bearbeiten, löschen und per Drag-and-drop sortieren
-- sichere URL- und Sucheingabe mit konfigurierbarer Suchmaschine; Präfixe wie `yt`, `wiki`, `ddg`, `g` oder `maps` leiten die Suche an den jeweiligen Dienst weiter, die Eingabe filtert zugleich das Dashboard
+- sichere URL- und Sucheingabe mit konfigurierbarer Suchmaschine und Google-Suchvorschlägen beim Tippen (über Cloudflare Pages Function `/api/suggest`); Präfixe wie `yt`, `wiki`, `ddg`, `g` oder `maps` leiten die Suche an den jeweiligen Dienst weiter, die Eingabe filtert zugleich das Dashboard
 - Font-Awesome-Iconkatalog, Website-Icons, eigene Icon-Klassen und frei wählbare Akzentfarben
 - Tastaturkürzel: `/` fokussiert die Suche, `E` schaltet den Editiermodus, `Esc` schließt Sidepanels, `1`–`9` öffnen die ersten neun Verknüpfungen
 - räumliche Pfeilnavigation über das ganze Dashboard und Tastatur-Sortierung an den Handles
