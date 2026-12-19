@@ -212,6 +212,12 @@
   margin-top: 32px;
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
 .footer-help-link {
   display: inline-flex;
   align-items: center;
