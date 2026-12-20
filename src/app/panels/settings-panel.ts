@@ -5,6 +5,7 @@ import { PROFILE_LIMIT, SCREENSAVER_IMAGE_LIMIT, parseExport } from '../core/con
 import { ConfirmService } from '../core/confirm.service';
 import { createDefaultProfile } from '../core/default-config';
 import { MediaHubStore } from '../core/media-hub.store';
+import { initYfComponents } from '../core/yf-components';
 import { DisplayMode, ExportEnvelope } from '../core/models';
 import { createShareLink } from '../core/share-link';
 import { UrlResolver } from '../core/url-resolver';
@@ -17,6 +18,10 @@ import { WeatherService } from '../core/weather.service';
   host: { style: 'display: contents' },
 })
 export class SettingsPanel implements OnInit {
+  constructor() {
+    initYfComponents();
+  }
+
   protected readonly store = inject(MediaHubStore);
   private readonly resolver = inject(UrlResolver);
   private readonly weatherService = inject(WeatherService);

@@ -13,6 +13,7 @@ import {
 import { MediaHubStore } from '../core/media-hub.store';
 import { OpenBehavior, Shortcut } from '../core/models';
 import { UrlResolver } from '../core/url-resolver';
+import { initYfComponents } from '../core/yf-components';
 import { WebsiteIconResolver } from '../core/website-icon-resolver';
 
 @Component({
@@ -22,6 +23,10 @@ import { WebsiteIconResolver } from '../core/website-icon-resolver';
   host: { style: 'display: contents' },
 })
 export class ShortcutPanel implements OnInit {
+  constructor() {
+    initYfComponents();
+  }
+
   protected readonly store = inject(MediaHubStore);
   private readonly resolver = inject(UrlResolver);
   private readonly websiteIconResolver = inject(WebsiteIconResolver);

@@ -19,7 +19,7 @@
 
     <label class="field">
       <span>Name</span>
-      <input formControlName="name" maxlength="48" placeholder="Neue Gruppe" />
+      <input class="yf-input" formControlName="name" maxlength="48" placeholder="Neue Gruppe" />
       @if (form.controls.name.touched && form.controls.name.invalid) {
         <small class="field-error">Bitte gib einen Namen ein.</small>
       }
@@ -27,6 +27,7 @@
     <label class="field">
       <span>Beschreibung <em>(optional)</em></span>
       <textarea
+        class="yf-textarea"
         formControlName="description"
         maxlength="120"
         rows="2"
@@ -58,7 +59,7 @@
     </fieldset>
     <label class="field">
       <span>Eigenes Font Awesome Icon</span>
-      <input formControlName="customIcon" placeholder="z. B. fa-solid fa-folder" />
+      <input class="yf-input" formControlName="customIcon" placeholder="z. B. fa-solid fa-folder" />
     </label>
 
     <fieldset class="picker-fieldset">
@@ -82,7 +83,12 @@
           />
           <i class="fa-solid fa-eye-dropper" aria-hidden="true"></i>
         </label>
-        <input class="hex-input" formControlName="color" maxlength="7" aria-label="Hex-Farbwert" />
+        <input
+          class="yf-input is-sm hex-input"
+          formControlName="color"
+          maxlength="7"
+          aria-label="Hex-Farbwert"
+        />
       </div>
     </fieldset>
 
@@ -110,17 +116,17 @@
 
     <fieldset class="picker-fieldset option-stack">
       <legend>Optionen</legend>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="allowShortcutReordering" />
-        <span><i class="fa-solid fa-check"></i></span><strong>Verknüpfungen verschiebbar</strong>
+        <span>Verknüpfungen verschiebbar</span>
       </label>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="showTitle" />
-        <span><i class="fa-solid fa-check"></i></span><strong>Titel anzeigen</strong>
+        <span>Titel anzeigen</span>
       </label>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="useAccentBackground" />
-        <span><i class="fa-solid fa-check"></i></span><strong>Farbe als Akzentfläche nutzen</strong>
+        <span>Farbe als Akzentfläche nutzen</span>
       </label>
     </fieldset>
 

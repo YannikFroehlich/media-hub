@@ -31,7 +31,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles/yfserver/yfserver.css", "src/styles.scss"]
+            "styles": [
+              "src/styles/yfserver/yfserver.css",
+              "src/styles/yfserver/yf-components.css",
+              "src/styles.scss"
+            ],
+            "scripts": ["src/styles/yfserver/yf-components.js"]
           },
           "configurations": {
             "production": {
