@@ -4,69 +4,46 @@
    - Eigener yfserver Date Picker für <input class="yf-input" type="date"> (abschaltbar mit data-yf-native). */
 (() => {
   const MONTHS = [
-    'Januar',
-    'Februar',
-    'März',
-    'April',
-    'Mai',
-    'Juni',
-    'Juli',
-    'August',
-    'September',
-    'Oktober',
-    'November',
-    'Dezember',
+    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
   ];
-  const MONTHS_SHORT = [
-    'Jan',
-    'Feb',
-    'Mär',
-    'Apr',
-    'Mai',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Okt',
-    'Nov',
-    'Dez',
-  ];
+  const MONTHS_SHORT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
   const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   // Texte: Deutsch steht im Code, Englisch hier. Maßgeblich ist <html lang> (en… = Englisch, sonst Deutsch).
   const EN = {
-    Januar: 'January',
-    Februar: 'February',
-    März: 'March',
-    Mai: 'May',
-    Juni: 'June',
-    Juli: 'July',
-    Oktober: 'October',
-    Dezember: 'December',
-    Mär: 'Mar',
-    Okt: 'Oct',
-    Dez: 'Dec',
-    Di: 'Tu',
-    Mi: 'We',
-    Do: 'Th',
-    So: 'Su',
+    'Januar': 'January',
+    'Februar': 'February',
+    'März': 'March',
+    'Mai': 'May',
+    'Juni': 'June',
+    'Juli': 'July',
+    'Oktober': 'October',
+    'Dezember': 'December',
+    'Mär': 'Mar',
+    'Okt': 'Oct',
+    'Dez': 'Dec',
+    'Di': 'Tu',
+    'Mi': 'We',
+    'Do': 'Th',
+    'So': 'Su',
     'Datum auswählen': 'Choose date',
     'Vorheriger Monat': 'Previous month',
     'Vorheriges Jahr': 'Previous year',
     'Nächster Monat': 'Next month',
     'Nächstes Jahr': 'Next year',
-    Heute: 'Today',
-    Löschen: 'Clear',
+    'Heute': 'Today',
+    'Löschen': 'Clear',
     'Kalender öffnen': 'Open calendar',
     'Zeitraum auswählen': 'Choose date range',
-    Von: 'From',
-    Bis: 'To',
+    'Von': 'From',
+    'Bis': 'To',
     'Bis wählen…': 'Choose end…',
     '7 Tage': '7 days',
     'Uhrzeit auswählen': 'Choose time',
-    Std: 'Hr',
-    Jetzt: 'Now',
-    Fertig: 'Done',
+    'Std': 'Hr',
+    'Jetzt': 'Now',
+    'Fertig': 'Done',
     'Tabelle sortieren': 'Sort table',
     'Sortieren…': 'Sort…',
     'Sortierrichtung wechseln': 'Change sort direction',
@@ -74,20 +51,20 @@
     'Absteigend sortiert': 'Sorted descending',
     'Datum und Uhrzeit auswählen': 'Choose date and time',
     'Datum und Uhrzeit wählen': 'Choose date and time',
-    Uhrzeit: 'Time',
-    Stunde: 'Hour',
+    'Uhrzeit': 'Time',
+    'Stunde': 'Hour',
     'Kein Treffer.': 'No match.',
     'Keine Treffer': 'No matches',
     'Auswählen…': 'Select…',
-    ausgewählt: 'selected',
+    'ausgewählt': 'selected',
     'Farbe auswählen': 'Choose color',
-    Farbton: 'Hue',
+    'Farbton': 'Hue',
     'Hex-Farbwert': 'Hex color value',
     'Farbe vom Bildschirm aufnehmen': 'Pick color from screen',
-    Farbe: 'Color',
-    Auswahl: 'Selection',
+    'Farbe': 'Color',
+    'Auswahl': 'Selection',
     'Suchen …': 'Search …',
-    durchsuchen: 'search',
+    'durchsuchen': 'search',
   };
   const isEnglish = () => /^en(-|$)/i.test(document.documentElement.lang);
   const t = (de) => (isEnglish() && EN[de]) || de;
@@ -112,9 +89,7 @@
   const formatDate = (iso) => {
     const p = parseIso(iso);
     if (!p) return '—';
-    return isEnglish()
-      ? `${p.d} ${t(MONTHS_SHORT[p.m])} ${p.y}`
-      : `${pad2(p.d)}.${pad2(p.m + 1)}.${p.y}`;
+    return isEnglish() ? `${p.d} ${t(MONTHS_SHORT[p.m])} ${p.y}` : `${pad2(p.d)}.${pad2(p.m + 1)}.${p.y}`;
   };
   const parseIso = (str) => {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((str || '').trim());
@@ -176,10 +151,9 @@
       let left = Math.min(Math.max(8, rect.right - pw), window.innerWidth - pw - 8);
       if (rect.width >= pw) left = Math.min(Math.max(8, rect.left), window.innerWidth - pw - 8);
       const spaceBelow = window.innerHeight - rect.bottom - 8;
-      const top =
-        spaceBelow >= ph || spaceBelow >= rect.top
-          ? Math.min(rect.bottom + 6, window.innerHeight - ph - 8)
-          : Math.max(8, rect.top - ph - 6);
+      const top = spaceBelow >= ph || spaceBelow >= rect.top
+        ? Math.min(rect.bottom + 6, window.innerHeight - ph - 8)
+        : Math.max(8, rect.top - ph - 6);
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;
     };
@@ -207,19 +181,12 @@
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button';
       prevBtn.className = 'yf-dp-nav';
-      prevBtn.setAttribute(
-        'aria-label',
-        mode === 'days' ? t('Vorheriger Monat') : t('Vorheriges Jahr'),
-      );
-      prevBtn.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+      prevBtn.setAttribute('aria-label', mode === 'days' ? t('Vorheriger Monat') : t('Vorheriges Jahr'));
+      prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
       prevBtn.addEventListener('click', () => {
         if (mode === 'days') {
           viewMonth -= 1;
-          if (viewMonth < 0) {
-            viewMonth = 11;
-            viewYear -= 1;
-          }
+          if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
         } else {
           viewYear -= 1;
         }
@@ -229,8 +196,7 @@
       const titleBtn = document.createElement('button');
       titleBtn.type = 'button';
       titleBtn.className = 'yf-dp-title';
-      titleBtn.textContent =
-        mode === 'days' ? `${t(MONTHS[viewMonth])} ${viewYear}` : String(viewYear);
+      titleBtn.textContent = mode === 'days' ? `${t(MONTHS[viewMonth])} ${viewYear}` : String(viewYear);
       titleBtn.addEventListener('click', () => {
         mode = mode === 'days' ? 'months' : 'days';
         render();
@@ -239,19 +205,12 @@
       const nextBtn = document.createElement('button');
       nextBtn.type = 'button';
       nextBtn.className = 'yf-dp-nav';
-      nextBtn.setAttribute(
-        'aria-label',
-        mode === 'days' ? t('Nächster Monat') : t('Nächstes Jahr'),
-      );
-      nextBtn.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+      nextBtn.setAttribute('aria-label', mode === 'days' ? t('Nächster Monat') : t('Nächstes Jahr'));
+      nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
       nextBtn.addEventListener('click', () => {
         if (mode === 'days') {
           viewMonth += 1;
-          if (viewMonth > 11) {
-            viewMonth = 0;
-            viewYear += 1;
-          }
+          if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
         } else {
           viewYear += 1;
         }
@@ -308,18 +267,12 @@
           if (cell < startOffset) {
             outside = true;
             m -= 1;
-            if (m < 0) {
-              m = 11;
-              y -= 1;
-            }
+            if (m < 0) { m = 11; y -= 1; }
             d = prevMonthDays - startOffset + cell + 1;
           } else if (cell >= startOffset + daysInMonth) {
             outside = true;
             m += 1;
-            if (m > 11) {
-              m = 0;
-              y += 1;
-            }
+            if (m > 11) { m = 0; y += 1; }
             d = cell - startOffset - daysInMonth + 1;
           } else {
             d = cell - startOffset + 1;
@@ -331,12 +284,7 @@
           btn.className = 'yf-dp-day';
           if (outside) btn.classList.add('is-out');
           if (y === today.y && m === today.m && d === today.d) btn.classList.add('is-today');
-          if (
-            currentSelected &&
-            currentSelected.y === y &&
-            currentSelected.m === m &&
-            currentSelected.d === d
-          ) {
+          if (currentSelected && currentSelected.y === y && currentSelected.m === m && currentSelected.d === d) {
             btn.classList.add('is-selected');
           }
           btn.disabled = isOutOfRange(iso);
@@ -370,12 +318,7 @@
     };
 
     const onOutside = (event) => {
-      if (
-        el.contains(event.target) ||
-        trigger.contains(event.target) ||
-        input.contains(event.target)
-      )
-        return;
+      if (el.contains(event.target) || trigger.contains(event.target) || input.contains(event.target)) return;
       closeActivePicker();
     };
 
@@ -398,7 +341,7 @@
   };
 
   const initDatePickers = (root = document) => {
-    root.querySelectorAll('input.yf-input[type="date"]:not([data-yf-native])').forEach((input) => {
+    selectSelfAndAll(root, 'input.yf-input[type="date"]:not([data-yf-native])').forEach((input) => {
       if (input.dataset.yfDateBound === 'true') return;
       input.dataset.yfDateBound = 'true';
 
@@ -439,8 +382,7 @@
   };
 
   const openDateRangePicker = (container, startInput, endInput, trigger) => {
-    if ((startInput.disabled && endInput.disabled) || (startInput.readOnly && endInput.readOnly))
-      return;
+    if ((startInput.disabled && endInput.disabled) || (startInput.readOnly && endInput.readOnly)) return;
     if (activePicker && activePicker.input === container) {
       closeActivePicker();
       return;
@@ -471,10 +413,9 @@
       let left = Math.min(Math.max(8, rect.right - pw), window.innerWidth - pw - 8);
       if (rect.width >= pw) left = Math.min(Math.max(8, rect.left), window.innerWidth - pw - 8);
       const spaceBelow = window.innerHeight - rect.bottom - 8;
-      const top =
-        spaceBelow >= ph || spaceBelow >= rect.top
-          ? Math.min(rect.bottom + 6, window.innerHeight - ph - 8)
-          : Math.max(8, rect.top - ph - 6);
+      const top = spaceBelow >= ph || spaceBelow >= rect.top
+        ? Math.min(rect.bottom + 6, window.innerHeight - ph - 8)
+        : Math.max(8, rect.top - ph - 6);
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;
     };
@@ -520,7 +461,7 @@
       const rangeBar = document.createElement('div');
       rangeBar.className = 'yf-dp-range-bar';
       const fromText = draftStart ? formatDate(draftStart) : t('Von');
-      const toText = pickingEnd ? t('Bis wählen…') : draftEnd ? formatDate(draftEnd) : t('Bis');
+      const toText = pickingEnd ? t('Bis wählen…') : (draftEnd ? formatDate(draftEnd) : t('Bis'));
       rangeBar.innerHTML = `<strong>${fromText}</strong><span>–</span><strong>${toText}</strong>`;
       el.append(rangeBar);
 
@@ -530,19 +471,12 @@
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button';
       prevBtn.className = 'yf-dp-nav';
-      prevBtn.setAttribute(
-        'aria-label',
-        mode === 'days' ? t('Vorheriger Monat') : t('Vorheriges Jahr'),
-      );
-      prevBtn.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+      prevBtn.setAttribute('aria-label', mode === 'days' ? t('Vorheriger Monat') : t('Vorheriges Jahr'));
+      prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
       prevBtn.addEventListener('click', () => {
         if (mode === 'days') {
           viewMonth -= 1;
-          if (viewMonth < 0) {
-            viewMonth = 11;
-            viewYear -= 1;
-          }
+          if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
         } else {
           viewYear -= 1;
         }
@@ -552,8 +486,7 @@
       const titleBtn = document.createElement('button');
       titleBtn.type = 'button';
       titleBtn.className = 'yf-dp-title';
-      titleBtn.textContent =
-        mode === 'days' ? `${t(MONTHS[viewMonth])} ${viewYear}` : String(viewYear);
+      titleBtn.textContent = mode === 'days' ? `${t(MONTHS[viewMonth])} ${viewYear}` : String(viewYear);
       titleBtn.addEventListener('click', () => {
         mode = mode === 'days' ? 'months' : 'days';
         render();
@@ -562,19 +495,12 @@
       const nextBtn = document.createElement('button');
       nextBtn.type = 'button';
       nextBtn.className = 'yf-dp-nav';
-      nextBtn.setAttribute(
-        'aria-label',
-        mode === 'days' ? t('Nächster Monat') : t('Nächstes Jahr'),
-      );
-      nextBtn.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+      nextBtn.setAttribute('aria-label', mode === 'days' ? t('Nächster Monat') : t('Nächstes Jahr'));
+      nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
       nextBtn.addEventListener('click', () => {
         if (mode === 'days') {
           viewMonth += 1;
-          if (viewMonth > 11) {
-            viewMonth = 0;
-            viewYear += 1;
-          }
+          if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
         } else {
           viewYear += 1;
         }
@@ -618,8 +544,7 @@
         const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
         const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
-        const lo =
-          draftStart && draftEnd ? (draftStart <= draftEnd ? draftStart : draftEnd) : draftStart;
+        const lo = draftStart && draftEnd ? (draftStart <= draftEnd ? draftStart : draftEnd) : draftStart;
         const hi = draftStart && draftEnd ? (draftStart <= draftEnd ? draftEnd : draftStart) : '';
 
         for (let cell = 0; cell < 42; cell++) {
@@ -630,18 +555,12 @@
           if (cell < startOffset) {
             outside = true;
             m -= 1;
-            if (m < 0) {
-              m = 11;
-              y -= 1;
-            }
+            if (m < 0) { m = 11; y -= 1; }
             d = prevMonthDays - startOffset + cell + 1;
           } else if (cell >= startOffset + daysInMonth) {
             outside = true;
             m += 1;
-            if (m > 11) {
-              m = 0;
-              y += 1;
-            }
+            if (m > 11) { m = 0; y += 1; }
             d = cell - startOffset - daysInMonth + 1;
           } else {
             d = cell - startOffset + 1;
@@ -694,11 +613,7 @@
       todayBtn.addEventListener('click', () => commitRange(todayIso, todayIso));
 
       const weekEndDate = new Date(today.y, today.m, today.d + 6);
-      const weekEndIso = formatIso(
-        weekEndDate.getFullYear(),
-        weekEndDate.getMonth(),
-        weekEndDate.getDate(),
-      );
+      const weekEndIso = formatIso(weekEndDate.getFullYear(), weekEndDate.getMonth(), weekEndDate.getDate());
       const weekBtn = document.createElement('button');
       weekBtn.type = 'button';
       weekBtn.className = 'yf-dp-action';
@@ -775,9 +690,7 @@
         '<path d="M16 2v4M8 2v4M3 10h18"/>' +
         '</svg>';
 
-      trigger.addEventListener('click', () =>
-        openDateRangePicker(container, startInput, endInput, trigger),
-      );
+      trigger.addEventListener('click', () => openDateRangePicker(container, startInput, endInput, trigger));
       [startInput, endInput].forEach((inp) => {
         inp.addEventListener('keydown', (event) => {
           if (event.altKey && event.key === 'ArrowDown') {
@@ -789,8 +702,7 @@
 
       const syncDisabled = () => {
         trigger.disabled = startInput.disabled && endInput.disabled;
-        if (trigger.disabled && activePicker && activePicker.input === container)
-          closeActivePicker();
+        if (trigger.disabled && activePicker && activePicker.input === container) closeActivePicker();
       };
       const obs = new MutationObserver(syncDisabled);
       obs.observe(startInput, { attributes: true, attributeFilter: ['disabled'] });
@@ -825,10 +737,9 @@
       let left = Math.min(Math.max(8, rect.right - pw), window.innerWidth - pw - 8);
       if (rect.width >= pw) left = Math.min(Math.max(8, rect.left), window.innerWidth - pw - 8);
       const spaceBelow = window.innerHeight - rect.bottom - 8;
-      const top =
-        spaceBelow >= ph || spaceBelow >= rect.top
-          ? Math.min(rect.bottom + 6, window.innerHeight - ph - 8)
-          : Math.max(8, rect.top - ph - 6);
+      const top = spaceBelow >= ph || spaceBelow >= rect.top
+        ? Math.min(rect.bottom + 6, window.innerHeight - ph - 8)
+        : Math.max(8, rect.top - ph - 6);
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;
     };
@@ -944,12 +855,7 @@
     el.append(cols, foot);
 
     const onOutside = (event) => {
-      if (
-        el.contains(event.target) ||
-        trigger.contains(event.target) ||
-        input.contains(event.target)
-      )
-        return;
+      if (el.contains(event.target) || trigger.contains(event.target) || input.contains(event.target)) return;
       closeActivePicker();
     };
 
@@ -975,7 +881,7 @@
   };
 
   const initTimePickers = (root = document) => {
-    root.querySelectorAll('input.yf-input[type="time"]:not([data-yf-native])').forEach((input) => {
+    selectSelfAndAll(root, 'input.yf-input[type="time"]:not([data-yf-native])').forEach((input) => {
       if (input.dataset.yfTimeBound === 'true') return;
       input.dataset.yfTimeBound = 'true';
 
@@ -1015,13 +921,13 @@
   };
 
   const initFloatingLabels = (root = document) => {
-    root.querySelectorAll('.yf-field :is(input, textarea):not([placeholder])').forEach((el) => {
+    selectSelfAndAll(root, '.yf-field :is(input, textarea):not([placeholder])').forEach((el) => {
       el.placeholder = ' ';
     });
   };
 
   const initAutoResize = (root = document) => {
-    root.querySelectorAll('textarea[data-yf-autoresize]').forEach((textarea) => {
+    selectSelfAndAll(root, 'textarea[data-yf-autoresize]').forEach((textarea) => {
       if (textarea.dataset.yfAutoresizeBound === 'true') return;
       textarea.dataset.yfAutoresizeBound = 'true';
       const resize = () => {
@@ -1034,7 +940,7 @@
   };
 
   const initRanges = (root = document) => {
-    root.querySelectorAll('input.yf-range[type="range"]').forEach((range) => {
+    selectSelfAndAll(root, 'input.yf-range[type="range"]').forEach((range) => {
       const sync = () => {
         const min = range.min === '' ? 0 : Number(range.min);
         const max = range.max === '' ? 100 : Number(range.max);
@@ -1073,9 +979,7 @@
         });
         if (nextDir) btn.dataset.dir = nextDir;
         else delete btn.dataset.dir;
-        table.dispatchEvent(
-          new CustomEvent('yf:table-sort', { bubbles: true, detail: { btn, dir: nextDir } }),
-        );
+        table.dispatchEvent(new CustomEvent('yf:table-sort', { bubbles: true, detail: { btn, dir: nextDir } }));
 
         const rows = Array.from(tbody.rows);
         const beforeTop = new Map();
@@ -1086,9 +990,7 @@
         }
 
         if (!nextDir) {
-          rows.sort(
-            (a, b) => Number(a.dataset.yfRowOrder || 0) - Number(b.dataset.yfRowOrder || 0),
-          );
+          rows.sort((a, b) => Number(a.dataset.yfRowOrder || 0) - Number(b.dataset.yfRowOrder || 0));
         } else {
           const numeric = btn.dataset.yfSort === 'number';
           const cellSortValue = (cell) => {
@@ -1096,14 +998,8 @@
             if (cell.dataset.sort !== undefined) return cell.dataset.sort.trim();
             const sel = cell.querySelector('select');
             if (sel) return (sel.selectedOptions[0]?.textContent || sel.value || '').trim();
-            const inputs = cell.querySelectorAll(
-              'input:not([type="checkbox"]):not([type="radio"])',
-            );
-            if (inputs.length > 0)
-              return Array.from(inputs)
-                .map((i) => i.value)
-                .join(' ')
-                .trim();
+            const inputs = cell.querySelectorAll('input:not([type="checkbox"]):not([type="radio"])');
+            if (inputs.length > 0) return Array.from(inputs).map((i) => i.value).join(' ').trim();
             return (cell.textContent || '').trim();
           };
           rows.sort((a, b) => {
@@ -1166,11 +1062,8 @@
   };
 
   const initTableRowActions = (root = document) => {
-    const interactive =
-      'a, button, input, select, textarea, label, .yf-date-wrap, .yf-time-wrap, .yf-daterange, .yf-select-wrap';
-    const rows = selectSelfAndAll(root, 'tr[data-yf-row-action]').filter((row) =>
-      row.closest('table.yf-table tbody'),
-    );
+    const interactive = 'a, button, input, select, textarea, label, .yf-date-wrap, .yf-time-wrap, .yf-daterange, .yf-select-wrap';
+    const rows = selectSelfAndAll(root, 'tr[data-yf-row-action]').filter((row) => row.closest('table.yf-table tbody'));
     rows.forEach((row) => {
       if (row.dataset.yfRowActionBound === 'true') return;
       row.dataset.yfRowActionBound = 'true';
@@ -1297,9 +1190,7 @@
 
       const syncMobileToggle = () => {
         const expanded = !filterRow.classList.contains('is-collapsed');
-        const wrapToggle = table
-          .closest('.yf-table-wrap')
-          ?.querySelector('.yf-table-mobile-filter');
+        const wrapToggle = table.closest('.yf-table-wrap')?.querySelector('.yf-table-mobile-filter');
         if (wrapToggle) {
           wrapToggle.setAttribute('aria-expanded', String(expanded));
           wrapToggle.classList.toggle('is-active', expanded);
@@ -1308,9 +1199,7 @@
 
       table.addEventListener('yf:table-filter', (e) => {
         const count = e.detail?.activeCount || 0;
-        const wrapBadge = table
-          .closest('.yf-table-wrap')
-          ?.querySelector('.yf-table-mobile-filter .yf-filter-count');
+        const wrapBadge = table.closest('.yf-table-wrap')?.querySelector('.yf-table-mobile-filter .yf-filter-count');
         if (wrapBadge) wrapBadge.textContent = count > 0 ? String(count) : '';
       });
 
@@ -1323,16 +1212,9 @@
   const initTableMobileBar = (root = document) => {
     selectSelfAndAll(root, 'table.yf-table.is-stacked').forEach((table) => {
       const wrap = table.parentElement;
-      if (
-        !wrap ||
-        !wrap.classList.contains('yf-table-wrap') ||
-        wrap.querySelector(':scope > .yf-table-mobile-bar')
-      )
-        return;
+      if (!wrap || !wrap.classList.contains('yf-table-wrap') || wrap.querySelector(':scope > .yf-table-mobile-bar')) return;
 
-      const sortBtns = Array.from(
-        table.querySelectorAll('thead tr:not(.yf-table-filters) button.yf-sort'),
-      );
+      const sortBtns = Array.from(table.querySelectorAll('thead tr:not(.yf-table-filters) button.yf-sort'));
       const filterRow = table.tHead?.querySelector('tr.yf-table-filters');
       if (sortBtns.length === 0 && !filterRow) return;
 
@@ -1367,10 +1249,8 @@
         dirBtn.className = 'yf-table-mobile-dir';
         dirBtn.disabled = true;
         dirBtn.setAttribute('aria-label', t('Sortierrichtung wechseln'));
-        const arrowDown =
-          '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4.5 9.5 8 13l3.5-3.5"/></svg>';
-        const arrowUp =
-          '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4.5 6.5 8 3l3.5 3.5"/></svg>';
+        const arrowDown = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4.5 9.5 8 13l3.5-3.5"/></svg>';
+        const arrowUp = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4.5 6.5 8 3l3.5 3.5"/></svg>';
         dirBtn.innerHTML = arrowDown;
 
         const syncSortUi = () => {
@@ -1386,10 +1266,7 @@
             dirBtn.disabled = false;
             dirBtn.classList.add('is-active');
             dirBtn.innerHTML = dir === 'asc' ? arrowUp : arrowDown;
-            dirBtn.setAttribute(
-              'aria-label',
-              dir === 'asc' ? t('Aufsteigend sortiert') : t('Absteigend sortiert'),
-            );
+            dirBtn.setAttribute('aria-label', dir === 'asc' ? t('Aufsteigend sortiert') : t('Absteigend sortiert'));
           }
         };
 
@@ -1421,10 +1298,7 @@
         const filterBtn = document.createElement('button');
         filterBtn.type = 'button';
         filterBtn.className = 'yf-table-mobile-filter';
-        filterBtn.setAttribute(
-          'aria-expanded',
-          String(!filterRow.classList.contains('is-collapsed')),
-        );
+        filterBtn.setAttribute('aria-expanded', String(!filterRow.classList.contains('is-collapsed')));
         filterBtn.classList.toggle('is-active', !filterRow.classList.contains('is-collapsed'));
         filterBtn.innerHTML =
           '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -1447,8 +1321,7 @@
   let activeModal = null;
 
   const resolveModalEl = (target) => {
-    if (typeof target === 'string')
-      return document.getElementById(target) || document.querySelector(target);
+    if (typeof target === 'string') return document.getElementById(target) || document.querySelector(target);
     return target instanceof Element ? target : null;
   };
 
@@ -1475,9 +1348,7 @@
     backdrop.dispatchEvent(new CustomEvent('yf:modal-open', { bubbles: true }));
     const focusTarget =
       backdrop.querySelector('[autofocus]') ||
-      backdrop.querySelector(
-        'input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled)',
-      ) ||
+      backdrop.querySelector('input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled)') ||
       backdrop.querySelector('button:not(:disabled)') ||
       backdrop.querySelector('.yf-modal');
     if (focusTarget instanceof HTMLElement) {
@@ -1607,10 +1478,7 @@
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
       prevBtn.addEventListener('click', () => {
         viewMonth -= 1;
-        if (viewMonth < 0) {
-          viewMonth = 11;
-          viewYear -= 1;
-        }
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
         render();
       });
 
@@ -1626,10 +1494,7 @@
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
       nextBtn.addEventListener('click', () => {
         viewMonth += 1;
-        if (viewMonth > 11) {
-          viewMonth = 0;
-          viewYear += 1;
-        }
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
         render();
       });
 
@@ -1660,18 +1525,12 @@
         if (cell < startOffset) {
           d = daysInPrev - startOffset + cell + 1;
           m -= 1;
-          if (m < 0) {
-            m = 11;
-            y -= 1;
-          }
+          if (m < 0) { m = 11; y -= 1; }
           outside = true;
         } else if (cell >= startOffset + daysInMonth) {
           d = cell - startOffset - daysInMonth + 1;
           m += 1;
-          if (m > 11) {
-            m = 0;
-            y += 1;
-          }
+          if (m > 11) { m = 0; y += 1; }
           outside = true;
         } else {
           d = cell - startOffset + 1;
@@ -1681,8 +1540,7 @@
         btn.className = 'yf-dp-day';
         if (outside) btn.classList.add('is-out');
         if (y === today.y && m === today.m && d === today.d) btn.classList.add('is-today');
-        if (selDate && selDate.y === y && selDate.m === m && selDate.d === d)
-          btn.classList.add('is-selected');
+        if (selDate && selDate.y === y && selDate.m === m && selDate.d === d) btn.classList.add('is-selected');
         btn.textContent = String(d);
         btn.addEventListener('click', () => {
           selDate = { y, m, d };
@@ -1789,12 +1647,7 @@
     };
 
     const onOutside = (event) => {
-      if (
-        el.contains(event.target) ||
-        trigger.contains(event.target) ||
-        input.contains(event.target)
-      )
-        return;
+      if (el.contains(event.target) || trigger.contains(event.target) || input.contains(event.target)) return;
       closeActivePicker();
     };
     const onKeydown = (event) => {
@@ -1816,43 +1669,41 @@
   };
 
   const initDateTimePickers = (root = document) => {
-    selectSelfAndAll(root, 'input.yf-input[type="datetime-local"]:not([data-yf-native])').forEach(
-      (input) => {
-        if (input.dataset.yfDateTimeBound === 'true') return;
-        input.dataset.yfDateTimeBound = 'true';
+    selectSelfAndAll(root, 'input.yf-input[type="datetime-local"]:not([data-yf-native])').forEach((input) => {
+      if (input.dataset.yfDateTimeBound === 'true') return;
+      input.dataset.yfDateTimeBound = 'true';
 
-        const wrap = document.createElement('span');
-        wrap.className = 'yf-datetime-wrap';
-        input.parentNode.insertBefore(wrap, input);
-        wrap.append(input);
+      const wrap = document.createElement('span');
+      wrap.className = 'yf-datetime-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.append(input);
 
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'yf-date-trigger';
-        trigger.setAttribute('aria-label', t('Datum und Uhrzeit wählen'));
-        trigger.setAttribute('aria-haspopup', 'dialog');
-        trigger.setAttribute('aria-expanded', 'false');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'yf-date-trigger';
+      trigger.setAttribute('aria-label', t('Datum und Uhrzeit wählen'));
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.disabled = input.disabled;
+      trigger.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+
+      trigger.addEventListener('click', () => openDateTimePicker(input, trigger));
+      input.addEventListener('keydown', (event) => {
+        if (event.altKey && event.key === 'ArrowDown') {
+          event.preventDefault();
+          openDateTimePicker(input, trigger);
+        }
+      });
+
+      new MutationObserver(() => {
         trigger.disabled = input.disabled;
-        trigger.innerHTML =
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+        if (input.disabled && activePicker && activePicker.input === input) closeActivePicker();
+      }).observe(input, { attributes: true, attributeFilter: ['disabled'] });
 
-        trigger.addEventListener('click', () => openDateTimePicker(input, trigger));
-        input.addEventListener('keydown', (event) => {
-          if (event.altKey && event.key === 'ArrowDown') {
-            event.preventDefault();
-            openDateTimePicker(input, trigger);
-          }
-        });
-
-        new MutationObserver(() => {
-          trigger.disabled = input.disabled;
-          if (input.disabled && activePicker && activePicker.input === input) closeActivePicker();
-        }).observe(input, { attributes: true, attributeFilter: ['disabled'] });
-
-        wrap.append(trigger);
-      },
-    );
+      wrap.append(trigger);
+    });
   };
 
   const normSearch = (str) =>
@@ -1883,9 +1734,7 @@
       const visibleOptions = () => options().filter((opt) => !opt.hidden);
 
       const setActive = (opt) => {
-        options().forEach((item) =>
-          item.setAttribute('aria-selected', item === opt ? 'true' : 'false'),
-        );
+        options().forEach((item) => item.setAttribute('aria-selected', item === opt ? 'true' : 'false'));
         if (opt) {
           if (!opt.id) opt.id = `yf-cb-${Math.random().toString(36).slice(2, 8)}`;
           input.setAttribute('aria-activedescendant', opt.id);
@@ -1926,24 +1775,13 @@
         input.value = val;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
-        box.dispatchEvent(
-          new CustomEvent('yf:combobox-select', {
-            bubbles: true,
-            detail: { value: val, option: opt },
-          }),
-        );
+        box.dispatchEvent(new CustomEvent('yf:combobox-select', { bubbles: true, detail: { value: val, option: opt } }));
         close();
         input.focus();
       };
 
-      input.addEventListener('focus', () => {
-        filter();
-        open();
-      });
-      input.addEventListener('input', () => {
-        filter();
-        open();
-      });
+      input.addEventListener('focus', () => { filter(); open(); });
+      input.addEventListener('input', () => { filter(); open(); });
       input.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !list.hidden) {
           event.preventDefault();
@@ -1952,18 +1790,14 @@
         }
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
           event.preventDefault();
-          if (list.hidden) {
-            filter();
-            open();
-          }
+          if (list.hidden) { filter(); open(); }
           const vis = visibleOptions();
           if (!vis.length) return;
           const active = list.querySelector('.yf-combobox-option[aria-selected="true"]');
           const idx = vis.indexOf(active);
-          const next =
-            event.key === 'ArrowDown'
-              ? vis[(idx + 1) % vis.length]
-              : vis[(idx <= 0 ? vis.length : idx) - 1];
+          const next = event.key === 'ArrowDown'
+            ? vis[(idx + 1) % vis.length]
+            : vis[(idx <= 0 ? vis.length : idx) - 1];
           setActive(next);
           return;
         }
@@ -1997,8 +1831,7 @@
 
       const trigger = ms.querySelector('.yf-multiselect-trigger');
       const labelTarget = trigger?.querySelector('[data-yf-multiselect-label]') || trigger;
-      const placeholder =
-        ms.dataset.yfPlaceholder || labelTarget?.textContent?.trim() || t('Auswählen…');
+      const placeholder = ms.dataset.yfPlaceholder || labelTarget?.textContent?.trim() || t('Auswählen…');
 
       const sync = () => {
         if (!labelTarget) return;
@@ -2070,20 +1903,12 @@
   };
 
   const CP_PRESETS = [
-    '#3b82f6',
-    '#22c55e',
-    '#d97706',
-    '#e5484d',
-    '#8b5cf6',
-    '#14b8a6',
-    '#c2a276',
-    '#ff916b',
+    '#3b82f6', '#22c55e', '#d97706', '#e5484d',
+    '#8b5cf6', '#14b8a6', '#c2a276', '#ff916b',
   ];
 
   const hexToRgb = (hex) => {
-    const clean = String(hex || '')
-      .trim()
-      .replace(/^#/, '');
+    const clean = String(hex || '').trim().replace(/^#/, '');
     if (/^[0-9a-f]{3}$/i.test(clean)) {
       return {
         r: parseInt(clean[0] + clean[0], 16),
@@ -2102,13 +1927,7 @@
   };
 
   const rgbToHex = (r, g, b) =>
-    `#${[r, g, b]
-      .map((c) =>
-        Math.max(0, Math.min(255, Math.round(c)))
-          .toString(16)
-          .padStart(2, '0'),
-      )
-      .join('')}`;
+    `#${[r, g, b].map((c) => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0')).join('')}`;
 
   const rgbToHsv = (r, g, b) => {
     const rn = r / 255;
@@ -2132,28 +1951,13 @@
     const c = v * s;
     const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
     const m = v - c;
-    let r = 0;
-    let g = 0;
-    let b = 0;
-    if (h < 60) {
-      r = c;
-      g = x;
-    } else if (h < 120) {
-      r = x;
-      g = c;
-    } else if (h < 180) {
-      g = c;
-      b = x;
-    } else if (h < 240) {
-      g = x;
-      b = c;
-    } else if (h < 300) {
-      r = x;
-      b = c;
-    } else {
-      r = c;
-      b = x;
-    }
+    let r = 0; let g = 0; let b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
     return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
   };
 
@@ -2298,9 +2102,7 @@
     sv.addEventListener('pointermove', (event) => {
       if (draggingSv) updateSvFromPointer(event);
     });
-    sv.addEventListener('pointerup', () => {
-      draggingSv = false;
-    });
+    sv.addEventListener('pointerup', () => { draggingSv = false; });
 
     hueInput.addEventListener('input', () => {
       hsv.h = Number(hueInput.value);
@@ -2346,9 +2148,7 @@
       const input = wrap.querySelector('input[type="color"]');
       const out = wrap.querySelector('.yf-color-value');
       if (!input) return;
-      const sync = () => {
-        if (out) out.textContent = input.value;
-      };
+      const sync = () => { if (out) out.textContent = input.value; };
       onValueSet(input, sync);
       input.form?.addEventListener('reset', () => setTimeout(sync, 0));
       input.addEventListener('input', sync);
@@ -2359,11 +2159,7 @@
           openColorPicker(wrap, input);
         });
         input.addEventListener('keydown', (event) => {
-          if (
-            event.key === 'Enter' ||
-            event.key === ' ' ||
-            (event.altKey && event.key === 'ArrowDown')
-          ) {
+          if (event.key === 'Enter' || event.key === ' ' || (event.altKey && event.key === 'ArrowDown')) {
             event.preventDefault();
             openColorPicker(wrap, input);
           }
@@ -2396,35 +2192,30 @@
   };
 
   document.addEventListener('pointerdown', (event) => {
-    document
-      .querySelectorAll('details.yf-popover[open], details.yf-multiselect[open]')
-      .forEach((el) => {
-        if (!el.contains(event.target)) el.open = false;
-      });
+    document.querySelectorAll('details.yf-popover[open], details.yf-multiselect[open]').forEach((el) => {
+      if (!el.contains(event.target)) el.open = false;
+    });
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    document
-      .querySelectorAll('details.yf-popover[open], details.yf-multiselect[open]')
-      .forEach((el) => {
-        el.open = false;
-        el.querySelector('summary')?.focus();
-      });
+    document.querySelectorAll('details.yf-popover[open], details.yf-multiselect[open]').forEach((el) => {
+      el.open = false;
+      el.querySelector('summary')?.focus();
+    });
   });
 
   const initSelectWraps = (root = document) => {
-    selectSelfAndAll(root, 'select.yf-select:not([multiple]):not([data-yf-native])').forEach(
-      (sel) => {
-        if (sel.closest('.yf-select-wrap')) return;
-        const wrap = document.createElement('span');
-        wrap.className = 'yf-select-wrap';
-        if (sel.classList.contains('is-auto')) wrap.classList.add('is-auto');
-        sel.parentNode.insertBefore(wrap, sel);
-        wrap.append(sel);
-      },
-    );
+    selectSelfAndAll(root, 'select.yf-select:not([multiple]):not([data-yf-native])').forEach((sel) => {
+      if (sel.closest('.yf-select-wrap')) return;
+      const wrap = document.createElement('span');
+      wrap.className = 'yf-select-wrap';
+      if (sel.classList.contains('is-auto')) wrap.classList.add('is-auto');
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.append(sel);
+    });
   };
+
 
   // Eigenes Dropdown für <select class="yf-select"> (YFCOMP-1): select-only ARIA-Combobox im
   // Design der Icon-Dropdowns. Das <select> bleibt das Formularfeld (versteckt), eine Auswahl
@@ -2523,19 +2314,15 @@
     const wantsSearch = () => {
       const mode = select.dataset.yfSearch;
       if (mode === 'off' || mode === 'false') return false;
-      if (mode !== undefined && mode !== '')
-        return options().length >= Number(mode || SELECT_SEARCH_MIN);
+      if (mode !== undefined && mode !== '') return options().length >= Number(mode || SELECT_SEARCH_MIN);
       if (mode === '') return true;
       return options().length >= SELECT_SEARCH_MIN;
     };
 
     const syncState = () => {
       trigger.disabled = select.disabled;
-      ['is-sm', 'is-invalid'].forEach((name) =>
-        trigger.classList.toggle(name, select.classList.contains(name)),
-      );
-      if (select.hasAttribute('aria-invalid'))
-        trigger.setAttribute('aria-invalid', select.getAttribute('aria-invalid'));
+      ['is-sm', 'is-invalid'].forEach((name) => trigger.classList.toggle(name, select.classList.contains(name)));
+      if (select.hasAttribute('aria-invalid')) trigger.setAttribute('aria-invalid', select.getAttribute('aria-invalid'));
       else trigger.removeAttribute('aria-invalid');
       if (select.required) trigger.setAttribute('aria-required', 'true');
       else trigger.removeAttribute('aria-required');
@@ -2603,10 +2390,7 @@
       const all = options();
       shown = all
         .map((option, index) => ({ option, index }))
-        .filter(
-          ({ option }) =>
-            !option.hidden && (!needle || normSearch(option.textContent).includes(needle)),
-        );
+        .filter(({ option }) => !option.hidden && (!needle || normSearch(option.textContent).includes(needle)));
       const groups = new Map();
       const children = [];
       shown.forEach(({ option, index }) => {
@@ -2659,9 +2443,7 @@
       const end = left + mw > window.innerWidth - 8;
       if (end) left = rect.right - mw;
       left = Math.max(8, Math.min(left, window.innerWidth - mw - 8));
-      const top = above
-        ? Math.max(8, rect.top - mh - 6)
-        : Math.min(rect.bottom + 6, window.innerHeight - mh - 8);
+      const top = above ? Math.max(8, rect.top - mh - 6) : Math.min(rect.bottom + 6, window.innerHeight - mh - 8);
       menu.classList.toggle('is-above', above);
       menu.classList.toggle('is-end', end);
       menu.style.left = `${left}px`;
@@ -2778,18 +2560,16 @@
       typedAt = now;
       const needle = normSearch(typed);
       const all = options();
-      const from = menu ? (shown[active]?.index ?? -1) : select.selectedIndex;
+      const from = menu ? shown[active]?.index ?? -1 : select.selectedIndex;
       const start = typed.length === 1 ? from + 1 : Math.max(from, 0);
       for (let step = 0; step < all.length; step += 1) {
         const index = (start + step) % all.length;
-        if (!all[index].hidden && normSearch(all[index].textContent.trim()).startsWith(needle))
-          return index;
+        if (!all[index].hidden && normSearch(all[index].textContent.trim()).startsWith(needle)) return index;
       }
       return -1;
     };
 
-    const isPrintable = (event) =>
-      event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const isPrintable = (event) => event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
 
     function onKeydown(event) {
       const inSearch = event.target === search;
@@ -2903,10 +2683,7 @@
   };
 
   const initSelects = (root = document) => {
-    selectSelfAndAll(
-      root,
-      '.yf-select-wrap > select.yf-select:not([multiple]):not([data-yf-native])',
-    ).forEach((select) => {
+    selectSelfAndAll(root, '.yf-select-wrap > select.yf-select:not([multiple]):not([data-yf-native])').forEach((select) => {
       if (selectInstances.has(select)) return;
       enhanceSelect(select);
     });
@@ -2936,10 +2713,30 @@
     initSelects(root);
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initComponents());
-  } else {
+  // Auto-Init (YFCOMP-4): Felder, die Skripte oder SPA-Frameworks später einfügen, werden ebenfalls
+  // ausgerüstet, ohne dass die App nach jedem Rendern init() aufrufen muss. Jede init*-Funktion
+  // überspringt bereits Ausgerüstetes, eigene DOM-Änderungen (Wrapper, Picker) laufen also leer durch.
+  const autoInit = new MutationObserver((records) => {
+    const added = new Set();
+    records.forEach((record) => {
+      record.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) added.add(node);
+      });
+    });
+    added.forEach((node) => {
+      if (node.isConnected) initComponents(node);
+    });
+  });
+
+  const start = () => {
     initComponents();
+    autoInit.observe(document.documentElement, { childList: true, subtree: true });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 
   window.YFComponents = {

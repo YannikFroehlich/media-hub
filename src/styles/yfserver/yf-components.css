@@ -171,10 +171,7 @@
   font: 15px/1.4 var(--yf-font);
   font-variant-numeric: tabular-nums;
   outline: none;
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    background-color 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
 }
 
 .yf-input::placeholder,
@@ -267,9 +264,7 @@
   border-bottom: 1.6px solid var(--yf-muted);
   transform: translateY(-65%) rotate(45deg);
   pointer-events: none;
-  transition:
-    border-color 0.25s,
-    transform 0.25s var(--yf-ease);
+  transition: border-color 0.25s, transform 0.25s var(--yf-ease);
 }
 
 .yf-select-wrap:hover::after,
@@ -501,9 +496,7 @@
   background: var(--yf-surface);
   color: var(--yf-muted);
   font: 15px/1.4 var(--yf-font);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .yf-control.is-sm {
@@ -552,8 +545,7 @@
   text-align: left;
 }
 
-.yf-field
-  :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
+.yf-field :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
   box-sizing: border-box;
   width: 100%;
   height: 52px;
@@ -564,9 +556,7 @@
   color: var(--yf-text);
   font: 15px var(--yf-font);
   outline: none;
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 .yf-field ::placeholder {
@@ -588,9 +578,7 @@
   font: 15px/1.3 var(--yf-font);
   pointer-events: none;
   transform-origin: left top;
-  transition:
-    transform 0.35s var(--yf-ease),
-    color 0.3s;
+  transition: transform 0.35s var(--yf-ease), color 0.3s;
 }
 
 .yf-field :is(input, select, textarea):focus {
@@ -598,13 +586,7 @@
   box-shadow: 0 0 0 4px var(--yf-soft);
 }
 
-.yf-field:has(
-    :is(input, textarea):focus,
-    :is(input, textarea):not(:placeholder-shown),
-    select,
-    :-webkit-autofill
-  )
-  label {
+.yf-field:has(:is(input, textarea):focus, :is(input, textarea):not(:placeholder-shown), select, :-webkit-autofill) label {
   transform: translateY(-9px) scale(0.75);
   color: var(--yf-muted);
 }
@@ -652,10 +634,7 @@
   border: 1.5px solid var(--yf-line-2);
   background: var(--yf-surface);
   cursor: inherit;
-  transition:
-    background-color 0.2s var(--yf-ease),
-    border-color 0.2s,
-    box-shadow 0.2s;
+  transition: background-color 0.2s var(--yf-ease), border-color 0.2s, box-shadow 0.2s;
 }
 
 .yf-check input[type='checkbox'] {
@@ -716,10 +695,7 @@
   border: 1px solid var(--yf-line-2);
   background: var(--yf-soft);
   cursor: inherit;
-  transition:
-    background-color 0.28s var(--yf-ease),
-    border-color 0.28s,
-    box-shadow 0.2s;
+  transition: background-color 0.28s var(--yf-ease), border-color 0.28s, box-shadow 0.2s;
 }
 
 .yf-switch input[type='checkbox']::after {
@@ -731,9 +707,7 @@
   height: 16px;
   border-radius: 999px;
   background: var(--yf-muted);
-  transition:
-    transform 0.28s var(--yf-ease),
-    background-color 0.28s;
+  transition: transform 0.28s var(--yf-ease), background-color 0.28s;
 }
 
 .yf-switch input[type='checkbox']:checked {
@@ -769,9 +743,7 @@
   color: var(--yf-text);
   font: 500 13.5px var(--yf-font);
   cursor: pointer;
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .yf-file::file-selector-button:hover {
@@ -822,9 +794,7 @@
   background: var(--yf-surface);
   border: 2px solid var(--yf-text);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-  transition:
-    transform 0.2s var(--yf-ease),
-    box-shadow 0.2s;
+  transition: transform 0.2s var(--yf-ease), box-shadow 0.2s;
 }
 
 .yf-range::-webkit-slider-thumb:hover {
@@ -833,9 +803,7 @@
 
 .yf-range:active::-webkit-slider-thumb {
   transform: scale(1.18);
-  box-shadow:
-    0 0 0 5px var(--yf-soft),
-    0 2px 8px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 0 5px var(--yf-soft), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 .yf-range::-moz-range-track {
@@ -857,9 +825,7 @@
   background: var(--yf-surface);
   border: 2px solid var(--yf-text);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-  transition:
-    transform 0.2s var(--yf-ease),
-    box-shadow 0.2s;
+  transition: transform 0.2s var(--yf-ease), box-shadow 0.2s;
 }
 
 .yf-btn {
@@ -879,9 +845,7 @@
   font: 500 15px var(--yf-font);
   text-decoration: none;
   cursor: pointer;
-  transition:
-    transform 0.4s var(--yf-ease),
-    box-shadow 0.4s var(--yf-ease);
+  transition: transform 0.4s var(--yf-ease), box-shadow 0.4s var(--yf-ease);
 }
 
 .yf-btn:hover {
@@ -1044,9 +1008,7 @@
   background: transparent;
   color: var(--yf-muted);
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .yf-date-trigger:hover:not(:disabled) {
@@ -1105,10 +1067,7 @@
   background: transparent;
   color: var(--yf-muted);
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .yf-dp-nav:hover {
@@ -1171,10 +1130,7 @@
   color: var(--yf-text);
   font: 500 13px var(--yf-font);
   cursor: pointer;
-  transition:
-    background-color 0.18s,
-    color 0.18s,
-    box-shadow 0.18s;
+  transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
 }
 
 .yf-dp-month {
@@ -1258,10 +1214,7 @@
   color: var(--yf-text);
   font: 15px/1.4 var(--yf-font);
   font-variant-numeric: tabular-nums;
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    background-color 0.25s;
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
 }
 
 .yf-daterange.is-sm {
@@ -1350,9 +1303,7 @@
   color: var(--yf-muted);
   font: 500 12.5px var(--yf-font);
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .yf-dp-action:hover {
@@ -1418,20 +1369,8 @@
   padding: 6px 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 14px,
-    #000 calc(100% - 14px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 14px,
-    #000 calc(100% - 14px),
-    transparent
-  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
 }
 
 .yf-tp-list::-webkit-scrollbar {
@@ -1449,9 +1388,7 @@
   color: var(--yf-text);
   font: 500 13px var(--yf-font);
   cursor: pointer;
-  transition:
-    background-color 0.16s,
-    color 0.16s;
+  transition: background-color 0.16s, color 0.16s;
 }
 
 .yf-tp-item:hover {
@@ -1780,9 +1717,7 @@
   height: 14px;
 }
 
-.yf-table.is-compact
-  :is(td, tr.yf-table-filters th)
-  :is(.yf-input, .yf-select, .yf-control, .yf-daterange) {
+.yf-table.is-compact :is(td, tr.yf-table-filters th) :is(.yf-input, .yf-select, .yf-control, .yf-daterange) {
   height: 28px;
   min-height: 28px;
   border-radius: 8px;
@@ -1825,9 +1760,7 @@
   border-radius: 7px;
   flex: none;
   color: var(--yf-muted);
-  transition:
-    background-color 0.22s var(--yf-ease),
-    color 0.22s;
+  transition: background-color 0.22s var(--yf-ease), color 0.22s;
 }
 
 .yf-sort[data-dir] .yf-sort-icon {
@@ -1839,10 +1772,7 @@
   opacity: 0.4;
   transform-box: fill-box;
   transform-origin: center;
-  transition:
-    opacity 0.22s var(--yf-ease),
-    transform 0.24s var(--yf-ease),
-    stroke-width 0.2s;
+  transition: opacity 0.22s var(--yf-ease), transform 0.24s var(--yf-ease), stroke-width 0.2s;
 }
 
 .yf-sort:hover .yf-sort-icon path {
@@ -1938,10 +1868,7 @@
   background: var(--yf-surface);
   color: var(--yf-text);
   font-family: var(--yf-font);
-  transition:
-    transform 0.35s var(--yf-ease),
-    border-color 0.25s,
-    box-shadow 0.35s var(--yf-ease);
+  transition: transform 0.35s var(--yf-ease), border-color 0.25s, box-shadow 0.35s var(--yf-ease);
 }
 
 .yf-card.is-interactive {
@@ -2068,10 +1995,7 @@
     font: 500 13px var(--yf-font);
     cursor: pointer;
     flex: none;
-    transition:
-      background-color 0.2s,
-      color 0.2s,
-      border-color 0.2s;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
 
   .yf-table-mobile-dir {
@@ -2148,19 +2072,13 @@
     grid-column: 1 / -1;
   }
 
-  .yf-table.is-stacked
-    thead
-    tr.yf-table-filters
-    :is(.yf-input, .yf-select, .yf-control, .yf-daterange) {
+  .yf-table.is-stacked thead tr.yf-table-filters :is(.yf-input, .yf-select, .yf-control, .yf-daterange) {
     height: 38px;
     min-height: 38px;
     font-size: 14px;
   }
 
-  .yf-table.is-stacked
-    thead
-    tr.yf-table-filters
-    :is(.yf-select-wrap, .yf-date-wrap, .yf-time-wrap, .yf-daterange) {
+  .yf-table.is-stacked thead tr.yf-table-filters :is(.yf-select-wrap, .yf-date-wrap, .yf-time-wrap, .yf-daterange) {
     width: 100%;
     min-width: 0;
   }
@@ -2318,9 +2236,7 @@
   box-shadow: var(--yf-shadow);
   opacity: 0;
   transform: translateY(8px) scale(0.98);
-  transition:
-    opacity 0.22s var(--yf-ease),
-    transform 0.24s var(--yf-ease);
+  transition: opacity 0.22s var(--yf-ease), transform 0.24s var(--yf-ease);
   pointer-events: auto;
 }
 
@@ -2391,11 +2307,11 @@
   width: 100%;
 }
 
-.yf-datetime-wrap > .yf-input[type='datetime-local'] {
+.yf-datetime-wrap > .yf-input[type="datetime-local"] {
   padding-right: 40px;
 }
 
-.yf-datetime-wrap > .yf-input[type='datetime-local']::-webkit-calendar-picker-indicator {
+.yf-datetime-wrap > .yf-input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   opacity: 0;
   width: 0;
   margin: 0;
@@ -2478,11 +2394,11 @@
 }
 
 .yf-combobox-option:hover,
-.yf-combobox-option[aria-selected='true'] {
+.yf-combobox-option[aria-selected="true"] {
   background: var(--yf-soft);
 }
 
-.yf-combobox-option[aria-selected='true'] {
+.yf-combobox-option[aria-selected="true"] {
   box-shadow: inset 0 0 0 1px var(--yf-line-2);
 }
 
@@ -2515,10 +2431,7 @@
   font: 500 13px/1 var(--yf-font);
   cursor: pointer;
   user-select: none;
-  transition:
-    background 0.2s var(--yf-ease),
-    border-color 0.2s,
-    color 0.2s;
+  transition: background 0.2s var(--yf-ease), border-color 0.2s, color 0.2s;
 }
 
 .yf-chip.is-sm {
@@ -2527,8 +2440,8 @@
   font-size: 12px;
 }
 
-.yf-chip > input[type='checkbox'],
-.yf-chip > input[type='radio'] {
+.yf-chip > input[type="checkbox"],
+.yf-chip > input[type="radio"] {
   position: absolute;
   opacity: 0;
   width: 1px;
@@ -2550,7 +2463,7 @@
 }
 
 .yf-chip:has(> input:checked),
-.yf-chip[aria-pressed='true'],
+.yf-chip[aria-pressed="true"],
 .yf-chip.is-on {
   background: var(--yf-text);
   border-color: var(--yf-text);
@@ -2586,9 +2499,7 @@
   font: 15px/1.2 var(--yf-font);
   cursor: pointer;
   user-select: none;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .yf-multiselect-trigger::-webkit-details-marker {
@@ -2596,7 +2507,7 @@
 }
 
 .yf-multiselect-trigger::after {
-  content: '';
+  content: "";
   width: 7px;
   height: 7px;
   border-right: 1.8px solid var(--yf-muted);
@@ -2655,13 +2566,10 @@
   font: 14px/1.45 var(--yf-font);
   text-align: center;
   cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background 0.2s,
-    color 0.2s;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
-.yf-dropzone > input[type='file'] {
+.yf-dropzone > input[type="file"] {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2712,7 +2620,7 @@
   box-shadow: 0 0 0 4px var(--yf-soft);
 }
 
-.yf-color > input[type='color'] {
+.yf-color > input[type="color"] {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -2722,11 +2630,11 @@
   cursor: pointer;
 }
 
-.yf-color > input[type='color']::-webkit-color-swatch-wrapper {
+.yf-color > input[type="color"]::-webkit-color-swatch-wrapper {
   padding: 0;
 }
 
-.yf-color > input[type='color']::-webkit-color-swatch {
+.yf-color > input[type="color"]::-webkit-color-swatch {
   border: 0;
   border-radius: 7px;
 }
@@ -2752,7 +2660,8 @@
   border-radius: 10px;
   border: 1px solid var(--yf-line-2);
   background-image:
-    linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, transparent);
   background-color: hsl(var(--yf-cp-hue, 217), 100%, 50%);
   cursor: crosshair;
   touch-action: none;
@@ -2765,9 +2674,7 @@
   height: 14px;
   border-radius: 999px;
   border: 2px solid #fff;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.45),
-    0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -2885,9 +2792,7 @@
   background: var(--yf-swatch, var(--yf-text));
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
   cursor: pointer;
-  transition:
-    transform 0.16s var(--yf-ease),
-    box-shadow 0.16s;
+  transition: transform 0.16s var(--yf-ease), box-shadow 0.16s;
 }
 
 .yf-swatch[data-yf-label]::after {
@@ -2905,9 +2810,7 @@
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 4px);
-  transition:
-    opacity 0.16s var(--yf-ease),
-    transform 0.16s var(--yf-ease);
+  transition: opacity 0.16s var(--yf-ease), transform 0.16s var(--yf-ease);
 }
 
 .yf-swatch[data-yf-label]:is(:hover, :focus-within)::after {
@@ -2915,7 +2818,7 @@
   transform: translate(-50%, 0);
 }
 
-.yf-swatch > input[type='radio'] {
+.yf-swatch > input[type="radio"] {
   position: absolute;
   opacity: 0;
   width: 1px;
@@ -2928,15 +2831,11 @@
 }
 
 .yf-swatch:has(> input:checked) {
-  box-shadow:
-    0 0 0 2px var(--yf-surface),
-    0 0 0 4px var(--yf-swatch, var(--yf-text));
+  box-shadow: 0 0 0 2px var(--yf-surface), 0 0 0 4px var(--yf-swatch, var(--yf-text));
 }
 
 .yf-swatch:has(> input:focus-visible) {
-  box-shadow:
-    0 0 0 2px var(--yf-surface),
-    0 0 0 5px color-mix(in srgb, var(--yf-text) 45%, transparent);
+  box-shadow: 0 0 0 2px var(--yf-surface), 0 0 0 5px color-mix(in srgb, var(--yf-text) 45%, transparent);
 }
 
 /* ---------- 18. Icon-Button, Segmented Control, Tabs & Progress ---------- */
@@ -2951,10 +2850,7 @@
   background: var(--yf-surface);
   color: var(--yf-muted);
   cursor: pointer;
-  transition:
-    background 0.18s var(--yf-ease),
-    color 0.18s,
-    border-color 0.18s;
+  transition: background 0.18s var(--yf-ease), color 0.18s, border-color 0.18s;
 }
 
 .yf-icon-btn.is-sm {
@@ -2995,17 +2891,13 @@
   border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    background 0.25s var(--yf-ease),
-    color 0.25s;
+  transition: background 0.25s var(--yf-ease), color 0.25s;
 }
 
-.yf-seg > :is(button, a):is(.is-on, [aria-current='page'], [aria-pressed='true']) {
+.yf-seg > :is(button, a):is(.is-on, [aria-current="page"], [aria-pressed="true"]) {
   background: var(--yf-surface);
   color: var(--yf-text);
-  box-shadow:
-    var(--yf-shadow),
-    inset 0 0 0 1px var(--yf-line-2);
+  box-shadow: var(--yf-shadow), inset 0 0 0 1px var(--yf-line-2);
 }
 
 .yf-tabs {
@@ -3031,12 +2923,12 @@
   color: var(--yf-text);
 }
 
-.yf-tabs > :is(button, a):is(.is-on, [aria-current='page'], [aria-selected='true']) {
+.yf-tabs > :is(button, a):is(.is-on, [aria-current="page"], [aria-selected="true"]) {
   color: var(--yf-text);
 }
 
-.yf-tabs > :is(button, a):is(.is-on, [aria-current='page'], [aria-selected='true'])::after {
-  content: '';
+.yf-tabs > :is(button, a):is(.is-on, [aria-current="page"], [aria-selected="true"])::after {
+  content: "";
   position: absolute;
   left: 8px;
   right: 8px;
@@ -3153,7 +3045,7 @@
 }
 
 .yf-disclosure > summary::after {
-  content: '';
+  content: "";
   width: 7px;
   height: 7px;
   border-right: 1.8px solid var(--yf-muted);
