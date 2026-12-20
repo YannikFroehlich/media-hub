@@ -16,6 +16,7 @@
       @for (profile of store.profiles(); track profile.id) {
         <div class="profile-row">
           <input
+            class="yf-input is-sm"
             type="text"
             maxlength="48"
             [value]="profile.name"
@@ -54,12 +55,11 @@
 
     <fieldset class="picker-fieldset">
       <legend>Farbschema</legend>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="autoTheme" />
-        <span><i class="fa-solid fa-check"></i></span
-        ><strong
+        <span
           >Automatisch nach Tageszeit wechseln (Sonnenauf-/-untergang bei hinterlegtem Standort,
-          sonst 7–20 Uhr hell)</strong
+          sonst 7–20 Uhr hell)</span
         >
       </label>
       <div class="theme-cards">
@@ -105,9 +105,9 @@
 
     <fieldset class="picker-fieldset option-stack">
       <legend>Barrierefreiheit</legend>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="highContrast" />
-        <span><i class="fa-solid fa-check"></i></span><strong>Kontrastreicher Modus</strong>
+        <span>Kontrastreicher Modus</span>
       </label>
       <small
         >Kräftigere Ränder, blickdichte Kacheln und kein Weichzeichnen — besser lesbar aus der
@@ -117,11 +117,12 @@
 
     <label class="field">
       <span>Standardsuchmaschine</span>
-      <input formControlName="searchName" placeholder="Google" />
+      <input class="yf-input" formControlName="searchName" placeholder="Google" />
     </label>
     <label class="field">
       <span>Suchvorlage</span>
       <input
+        class="yf-input"
         formControlName="searchTemplate"
         placeholder="https://www.google.com/search?q={query}"
       />
@@ -132,44 +133,45 @@
     </label>
     <label class="field">
       <span>Verknüpfungen standardmäßig öffnen</span>
-      <select formControlName="defaultOpenBehavior">
-        <option value="same-tab">Im selben Fenster</option>
-        <option value="new-tab">In neuem Tab</option>
-      </select>
+      <span class="yf-select-wrap">
+        <select class="yf-select" formControlName="defaultOpenBehavior">
+          <option value="same-tab">Im selben Fenster</option>
+          <option value="new-tab">In neuem Tab</option>
+        </select></span
+      >
     </label>
 
     <fieldset class="picker-fieldset option-stack">
       <legend>Oberfläche</legend>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="showKeyboardHint" />
-        <span><i class="fa-solid fa-check"></i></span><strong>Tastaturhilfe im Editiermodus</strong>
+        <span>Tastaturhilfe im Editiermodus</span>
       </label>
     </fieldset>
 
     <fieldset class="picker-fieldset option-stack">
       <legend>Wetter</legend>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="weatherEnabled" />
-        <span><i class="fa-solid fa-check"></i></span
-        ><strong>Wetter in der Kopfzeile anzeigen</strong>
+        <span>Wetter in der Kopfzeile anzeigen</span>
       </label>
       <label class="field">
         <span>Standort</span>
-        <input formControlName="weatherLocation" placeholder="Berlin" />
+        <input class="yf-input" formControlName="weatherLocation" placeholder="Berlin" />
         <small>Wird auch für den Sonnenauf-/-untergang beim Farbschema verwendet.</small>
       </label>
     </fieldset>
 
     <fieldset class="picker-fieldset option-stack">
       <legend>Bildschirmschoner</legend>
-      <label class="check-row">
+      <label class="yf-check">
         <input type="checkbox" formControlName="screensaverEnabled" />
-        <span><i class="fa-solid fa-check"></i></span
-        ><strong>Nach 5 Minuten Inaktivität Uhr &amp; Wetter anzeigen</strong>
+        <span>Nach 5 Minuten Inaktivität Uhr &amp; Wetter anzeigen</span>
       </label>
       <label class="field">
         <span>Fotos <em>(optional)</em></span>
         <textarea
+          class="yf-textarea"
           formControlName="screensaverImages"
           rows="3"
           placeholder="https://example.com/foto.jpg"
@@ -183,6 +185,7 @@
       <label class="field">
         <span>PIN <em>(optional)</em></span>
         <input
+          class="yf-input"
           formControlName="kioskPin"
           type="password"
           inputmode="numeric"
@@ -241,7 +244,7 @@
           }
           <input
             #shareInput
-            class="share-link"
+            class="yf-input is-sm share-link"
             readonly
             aria-label="Teilen-Link"
             [value]="share.link"

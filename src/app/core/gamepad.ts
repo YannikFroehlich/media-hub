@@ -93,6 +93,17 @@ export function startGamepadNavigation(document: Document): void {
   const press = (key: string) => {
     root.dataset['input'] = 'gamepad';
     const target = (document.activeElement as HTMLElement | null) ?? document.body;
+    // A closed YFComponents dropdown would open on any arrow and trap the pad there, so arrows
+    // skip it: Left/Right step its (hidden) select, Up/Down move on. A opens it, B closes it.
+    const closedSelect = target.matches('.yf-select-trigger[aria-expanded="false"]')
+      ? target.closest('.yf-select-wrap')?.querySelector('select')
+      : null;
+    if (closedSelect && key.startsWith('Arrow')) {
+      const step = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
+      if (key === 'ArrowLeft' || key === 'ArrowRight') stepControlValue(closedSelect, step);
+      else moveFocusInDialog(target, step);
+      return;
+    }
     const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
     target.dispatchEvent(event);
     // Synthetic key events have no default action, so "A" has to click by itself whenever

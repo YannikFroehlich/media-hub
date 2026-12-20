@@ -118,6 +118,28 @@ describe('gamepad navigation', () => {
     frames.shift()!(1200);
     expect(document.activeElement?.id).toBe('second');
 
+    // A closed YFComponents dropdown doesn't get the arrows (they would open it and trap the pad):
+    // Right steps its hidden select, Down moves on to the next control.
+    document.body.innerHTML = `
+      <section aria-modal="true">
+        <span class="yf-select-wrap">
+          <select tabindex="-1"><option>a</option><option>b</option></select>
+          <button id="trigger" class="yf-select-trigger" aria-expanded="false"></button>
+        </span>
+        <button id="after"></button>
+      </section>`;
+    const trigger = document.getElementById('trigger')!;
+    const triggerKeys: string[] = [];
+    trigger.addEventListener('keydown', (event) => triggerKeys.push(event.key));
+    trigger.focus();
+    current = pad([15]);
+    frames.shift()!(1300);
+    expect(document.querySelector('select')!.selectedIndex).toBe(1);
+    current = pad([13]);
+    frames.shift()!(1400);
+    expect(document.activeElement?.id).toBe('after');
+    expect(triggerKeys).toEqual([]);
+
     document.dispatchEvent(new Event('pointerdown'));
     expect(document.documentElement.dataset['input']).toBe('gamepad'); // untrusted: ignored
     document.body.innerHTML = '';
