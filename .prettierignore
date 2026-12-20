@@ -1,0 +1,2 @@
+# Copies from the yfserver design system and YFComponents: keep them byte-identical.
+src/styles/yfserver/
